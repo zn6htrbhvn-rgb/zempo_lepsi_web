@@ -1,0 +1,23 @@
+---
+// Tabulka kontaktů jednoho střediska. Údaje přesně podle dnešního webu.
+// "overit" = adresa na webu zjevně nesedí (jiná osoba, soukromá schránka). Neopravujeme odhadem, jen označíme.
+import { tel } from '../data/firma.js';
+const { stredisko, lide, id } = Astro.props;
+---
+<table class="kontakty-tabulka" id={id}>
+  <caption>{stredisko}</caption>
+  <thead><tr><th scope="col">Role</th><th scope="col">Jméno</th><th scope="col">Telefon</th><th scope="col">E-mail</th></tr></thead>
+  <tbody>
+    {lide.map((c) => (
+      <tr>
+        <td class="role">{c.role}</td>
+        <td class="jmeno">{c.jmeno ?? <span class="tlumene">bez jména</span>}</td>
+        <td class="telefony">{c.telefony.map((t) => <a class="tel" href={tel(t)}>{t}</a>)}</td>
+        <td class="email">
+          {c.email ? <a href={`mailto:${c.email}`}>{c.email}</a> : <span class="tlumene">e-mail neuveden</span>}
+          {c.overit && <span class="overit" title="Na dnešním webu. Předat firmě k ověření."> ⚠ ověřit: {c.overit}</span>}
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>

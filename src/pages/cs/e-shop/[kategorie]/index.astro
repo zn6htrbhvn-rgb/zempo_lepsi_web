@@ -1,0 +1,34 @@
+---
+// Kategorie e-shopu (5 + celý sortiment), stejné adresy jako dnes. První strana je v HTML, zbytek řeší vypis.js.
+import Zaklad from '../../../../layouts/Zaklad.astro';
+import Drobecky from '../../../../components/Drobecky.astro';
+import EshopFiltry from '../../../../components/EshopFiltry.astro';
+import EshopVypis from '../../../../components/EshopVypis.astro';
+import katalog from '../../../../data/katalog.json';
+import meta from '../../../../data/katalog-meta.json';
+import { VSECHNY_KATEGORIE } from '../../../../lib/config.js';
+import { RAZENI } from '../../../../lib/render.js';
+import { formatDatum, polozek } from '../../../../lib/format.js';
+
+export function getStaticPaths() {
+  return VSECHNY_KATEGORIE.map((k) => ({ params: { kategorie: k.slug }, props: { k } }));
+}
+const { k } = Astro.props;
+const polozky = (k.slug === 'cely-sortiment' ? katalog : katalog.filter((p) => p.kat === k.slug)).slice().sort(RAZENI.vychozi.fn);
+const m = meta.kategorie.find((x) => x.slug === k.slug);
+---
+<Zaklad title={`${k.nazev} | E-shop`} description={`${k.nazev}: ${polozek(polozky.length)} ve velkoobchodě ZEMPOMARKET a.s. Bečváry. Ceny bez DPH pro podnikatele.`} aktivni="eshop" eshop>
+  <Drobecky polozky={[{ text: 'E-shop', href: '/cs/e-shop' }, { text: k.nazev }]} />
+  <div class="wrap">
+    <header class="stranka-hlavicka stranka-hlavicka--eshop">
+      <h1>{k.nazev}</h1>
+      <p class="perex">{polozek(polozky.length)}, ceny bez DPH podle ceníku ze dne <time datetime={m.zmena}>{formatDatum(new Date(m.zmena))}</time>.</p>
+    </header>
+    <div class="eshop-mrizka">
+      <EshopFiltry aktivni={k.slug} polozky={polozky} />
+      <div class="eshop-mrizka__obsah">
+        <EshopVypis polozky={polozky} zdroj="katalog" kat={k.slug} filtry popisek={`${k.nazev}: seznam zboží`} />
+      </div>
+    </div>
+  </div>
+</Zaklad>

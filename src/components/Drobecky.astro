@@ -1,0 +1,10 @@
+---
+const { polozky = [] } = Astro.props; // [{text, href?}]
+---
+<nav class="drobecky wrap" aria-label="Drobečková navigace">
+  <ol>
+    {polozky.map((p, i) => (
+      <li>{p.href && i < polozky.length - 1 ? <a href={p.href}>{p.text}</a> : <span aria-current="page">{p.text}</span>}</li>
+    ))}
+  </ol>
+</nav>

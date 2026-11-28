@@ -1,0 +1,107 @@
+---
+// Registrace (nová): jeden formulář místo e-mailového boxu v postranním sloupci a Google Formu.
+// Pole přesně podle dnešního Google Formu „Registrační formulář partnerů“, navíc e-mail (z boxu Registrace).
+// V ukázce se nic neodesílá.
+import Zaklad from '../../layouts/Zaklad.astro';
+import Drobecky from '../../components/Drobecky.astro';
+import Ikona from '../../components/Ikona.astro';
+import KonceptPoznamka from '../../components/KonceptPoznamka.astro';
+import DoplniFirma from '../../components/DoplniFirma.astro';
+const pole = [
+  { id: 'nazev', label: 'Název subjektu', povinne: true, typ: 'text', auto: 'organization', cela: true },
+  { id: 'ico', label: 'IČO', povinne: true, typ: 'text', inputmode: 'numeric', napoveda: '8 číslic. Doplnění údajů z registru ARES podle IČO přibude v ostré verzi.', chyba: 'IČO má 8 číslic.' },
+  { id: 'dic', label: 'DIČ', povinne: false, typ: 'text', napoveda: 'Např. CZ12345678, pokud jste plátce DPH.' },
+  { id: 'email', label: 'E-mail', povinne: true, typ: 'email', auto: 'email', chyba: 'Zadejte e-mail ve tvaru jmeno@firma.cz.' },
+  { id: 'telefon', label: 'Telefon nebo mobil', povinne: true, typ: 'tel', auto: 'tel', chyba: 'Zadejte telefon, aspoň 9 číslic.' },
+  { id: 'fakturacni', label: 'Fakturační údaje', povinne: true, typ: 'textarea', napoveda: 'Název, ulice, PSČ a obec.', cela: true },
+  { id: 'dodaci', label: 'Dodací údaje', povinne: false, typ: 'textarea', napoveda: 'Jen pokud se liší od fakturačních.', cela: true },
+];
+---
+<Zaklad title="Registrace" description="Registrace podnikatelů do velkoobchodního e-shopu ZEMPOMARKET a.s. Bečváry.">
+  <Drobecky polozky={[{ text: 'E-shop', href: '/cs/e-shop' }, { text: 'Registrace' }]} />
+  <div class="wrap">
+    <header class="stranka-hlavicka" style="padding-top:var(--s4)">
+      <h1>Registrace</h1>
+      <p class="perex">Pouze pro podnikatelské subjekty. Ceny v e-shopu vidí všichni, nakupovat mohou registrovaní zákazníci.</p>
+    </header>
+    <div class="dvousloupec">
+      <form class="formular formular--2 karta-formular" data-registrace novalidate>
+        {pole.map((p) => (
+          <div class={`pole${p.cela ? ' cela' : ''}`}>
+            <label for={`r-${p.id}`}>{p.label} {p.povinne ? <span class="povinne">(povinné)</span> : <span class="povinne">(nepovinné)</span>}</label>
+            {p.typ === 'textarea'
+              ? <textarea id={`r-${p.id}`} name={p.id} rows="3" required={p.povinne} aria-describedby={[p.napoveda && `r-${p.id}-n`, `r-${p.id}-ch`].filter(Boolean).join(' ')} />
+              : <input id={`r-${p.id}`} name={p.id} type={p.typ} inputmode={p.inputmode} autocomplete={p.auto} required={p.povinne} aria-describedby={[p.napoveda && `r-${p.id}-n`, `r-${p.id}-ch`].filter(Boolean).join(' ')} />}
+            {p.napoveda && <p class="pole__napoveda" id={`r-${p.id}-n`}>{p.napoveda}</p>}
+            <p class="pole__chyba" id={`r-${p.id}-ch`} hidden><Ikona n="circle-alert" /><span>{p.chyba ?? `Vyplňte pole ${p.label}.`}</span></p>
+          </div>
+        ))}
+        <fieldset class="pole cela" aria-describedby="r-letak-ch">
+          <legend>Přeji si zasílat leták v elektronické podobě <span class="povinne">(povinné)</span></legend>
+          <div class="volby">
+            <label class="volba"><input type="radio" name="letak" value="ano" required /> Ano</label>
+            <label class="volba"><input type="radio" name="letak" value="ne" /> Ne</label>
+          </div>
+          <p class="pole__chyba" id="r-letak-ch" hidden><Ikona n="circle-alert" />Vyberte Ano, nebo Ne.</p>
+        </fieldset>
+        <div class="pole cela">
+          <label class="volba"><input type="checkbox" name="souhlas" id="r-souhlas" required aria-describedby="r-souhlas-ch" /> Souhlasím se zpracováním osobních údajů pro účely registrace <span class="povinne">(povinné)</span></label>
+          <p class="pole__napoveda"><a href="/cs/ochrana-osobnich-udaju">Jak zacházíme s osobními údaji</a></p>
+          <p class="pole__chyba" id="r-souhlas-ch" hidden><Ikona n="circle-alert" />Bez souhlasu registraci nemůžeme zpracovat.</p>
+        </div>
+        <div class="cela"><button class="tlacitko" type="submit">Odeslat registraci</button></div>
+        <div class="cela" data-registrace-hotovo hidden tabindex="-1">
+          <div class="hlaska hlaska--info" role="status"><Ikona n="info" /><div><strong>Ukázka: nic se neodeslalo</strong><p>V ostré verzi přijde registrace e-mailem firmě a zpracuje se ručně jako dnes. Kam přesně a jak rychle se ozvete, <DoplniFirma />.</p></div></div>
+        </div>
+      </form>
+      <aside class="fakta" aria-labelledby="reg-co-dal">
+        <h2 id="reg-co-dal" class="h3">Jak to probíhá</h2>
+        <ol class="podobne" style="margin-bottom:var(--s4)">
+          <li>Vyplníte formulář.</li>
+          <li>Firma registraci zpracuje.</li>
+          <li>Přihlásíte se zákaznickým číslem a kódem.</li>
+        </ol>
+        <p>Už máte účet? <a href="/cs/prihlaseni">Přihlásit se</a></p>
+        <p style="margin:0"><a href="/cs/e-shop/jak-objednat">Jak u nás nakoupit</a></p>
+      </aside>
+    </div>
+    <KonceptPoznamka>Pole jsou převzatá z dnešního Google Formu „Registrační formulář partnerů“. E-mail přibyl z dnešního boxu Registrace. Formulář v ukázce nic neodesílá.</KonceptPoznamka>
+  </div>
+</Zaklad>
+
+<script>
+  const form = document.querySelector('[data-registrace]');
+  const hotovo = form.querySelector('[data-registrace-hotovo]');
+  const kontroly = {
+    ico: (v) => /^\d{8}$/.test(v.replace(/\s/g, '')),
+    email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),
+    telefon: (v) => v.replace(/\D/g, '').length >= 9,
+  };
+  function zkontroluj(el) {
+    const v = el.value.trim();
+    let ok = !el.required || !!v;
+    if (ok && v && kontroly[el.name]) ok = kontroly[el.name](v);
+    el.closest('.pole').classList.toggle('je-chyba', !ok);
+    el.setAttribute('aria-invalid', String(!ok));
+    document.getElementById(`${el.id}-ch`).hidden = ok;
+    return ok;
+  }
+  form.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], textarea').forEach((el) => {
+    el.addEventListener('blur', () => { if (el.value.trim()) zkontroluj(el); });
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let prvni = null;
+    form.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], textarea').forEach((el) => { if (!zkontroluj(el) && !prvni) prvni = el; });
+    const letak = form.querySelector('input[name="letak"]:checked');
+    document.getElementById('r-letak-ch').hidden = !!letak;
+    if (!letak && !prvni) prvni = form.querySelector('input[name="letak"]');
+    const souhlas = document.getElementById('r-souhlas');
+    document.getElementById('r-souhlas-ch').hidden = souhlas.checked;
+    souhlas.setAttribute('aria-invalid', String(!souhlas.checked));
+    if (!souhlas.checked && !prvni) prvni = souhlas;
+    if (prvni) { prvni.focus(); hotovo.hidden = true; return; }
+    hotovo.hidden = false;
+    hotovo.focus();
+  });
+</script>

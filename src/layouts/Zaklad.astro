@@ -1,0 +1,59 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import KonceptPruh from '../components/KonceptPruh.astro';
+import HorniLista from '../components/HorniLista.astro';
+import Hlavicka from '../components/Hlavicka.astro';
+import HlavniMenu from '../components/HlavniMenu.astro';
+import Zasuvka from '../components/Zasuvka.astro';
+import Paticka from '../components/Paticka.astro';
+const { title, description = 'ZEMPOMARKET a.s. Bečváry: velkoobchod železářství, hutního materiálu, elektra a drogerie od roku 1993. Jen pro podnikatele, ceny bez DPH.', aktivni, eshop = false, q, rozsah } = Astro.props;
+const fullTitle = title ? `${title} | Zempomarket – koncept` : 'Zempomarket – koncept';
+---
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#346b3c" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <script is:inline>
+    (function () {
+      try { if (localStorage.getItem('zp-ucet')) document.documentElement.setAttribute('data-prihlasen', ''); } catch (e) {}
+      // chybějící fotka produktu -> zástupný obrázek kategorie
+      document.addEventListener('error', function (e) {
+        var t = e.target;
+        if (t && t.tagName === 'IMG' && t.getAttribute('data-zastupna')) {
+          t.src = t.getAttribute('data-zastupna'); t.classList.add('je-zastupna'); t.removeAttribute('data-zastupna');
+        }
+      }, true);
+    })();
+  </script>
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+  <KonceptPruh />
+  <HorniLista />
+  <div class="hlavicka-sticky">
+    <Hlavicka eshop={eshop} q={q} rozsah={rozsah} />
+  </div>
+  <HlavniMenu aktivni={aktivni} />
+  <main id="obsah" tabindex="-1">
+    <slot />
+  </main>
+  <Paticka />
+  <Zasuvka aktivni={aktivni} />
+  <script>
+    import '../scripts/zaklad.js';
+  </script>
+</body>
+</html>

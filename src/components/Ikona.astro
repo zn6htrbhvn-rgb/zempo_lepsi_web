@@ -1,0 +1,4 @@
+---
+const { n, velka = false, label } = Astro.props;
+---
+<svg class={velka ? 'ikona ikona--l' : 'ikona'} aria-hidden={label ? undefined : 'true'} role={label ? 'img' : undefined} aria-label={label} width={velka ? 28 : 20} height={velka ? 28 : 20}><use href={`/img/ikony.svg#i-${n}`}></use></svg>

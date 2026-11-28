@@ -1,0 +1,27 @@
+---
+// Zprávy: stejné zprávy v novém výpisu, každá s kotvou. Staré zprávy jen označené jako doporučení k archivaci.
+import Zaklad from '../../layouts/Zaklad.astro';
+import Drobecky from '../../components/Drobecky.astro';
+import KonceptPoznamka from '../../components/KonceptPoznamka.astro';
+import { ZPRAVY } from '../../data/obsah.js';
+import { formatDatum } from '../../lib/format.js';
+const zpravy = [...ZPRAVY].sort((a, b) => b.datum.localeCompare(a.datum));
+---
+<Zaklad title="Zprávy" description="Zprávy a oznámení ZEMPOMARKET a.s. Bečváry.">
+  <Drobecky polozky={[{ text: 'Úvod', href: '/' }, { text: 'Zprávy' }]} />
+  <div class="wrap">
+    <header class="stranka-hlavicka">
+      <h1>Zprávy</h1>
+    </header>
+    <div class="obsah zpravy">
+      {zpravy.map((z) => (
+        <article class="zprava" id={z.slug} aria-labelledby={`${z.slug}-nadpis`}>
+          <time datetime={z.datum}>{formatDatum(z.datum)}</time>
+          <h2 id={`${z.slug}-nadpis`}>{z.nadpis}</h2>
+          <Fragment set:html={z.html} />
+          {z.poznamka && <KonceptPoznamka>{z.poznamka}</KonceptPoznamka>}
+        </article>
+      ))}
+    </div>
+  </div>
+</Zaklad>

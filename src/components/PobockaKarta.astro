@@ -1,0 +1,20 @@
+---
+import { mapyUrl, tel } from '../data/firma.js';
+import Ikona from './Ikona.astro';
+import DoplniFirma from './DoplniFirma.astro';
+const { p, nadpisUroven = 3 } = Astro.props;
+const H = `h${nadpisUroven}`;
+---
+<article class="karta pobocka" id={p.id}>
+  <div>
+    <H>{p.nazev}</H>
+    <span class="tlumene maly">{p.typ}</span>
+  </div>
+  <div class="pobocka__radek"><Ikona n="map-pin" /><p>{p.adresa}</p></div>
+  <div class="pobocka__radek"><Ikona n="phone" /><p>{p.telefony.map((t, i) => <>{i > 0 && ', '}<a class="tel" href={tel(t)}>{t}</a></>)}{p.fax && <><br /><span class="maly tlumene">fax {p.fax}</span></>}</p></div>
+  <div class="pobocka__radek"><Ikona n="mail" /><p><a href={`mailto:${p.email}`}>{p.email}</a></p></div>
+  <div class="pobocka__radek"><Ikona n="clock" /><p>Otevírací doba: <DoplniFirma /></p></div>
+  {p.vedouci && <p class="vedouci">Vedoucí pobočky: {p.vedouci.jmeno}{p.vedouci.telefon && <>, <a class="tel" href={tel(p.vedouci.telefon)}>{p.vedouci.telefon}</a></>}</p>}
+  <ul class="stitky" aria-label="Co zde najdete">{p.sortiment.map((s) => <li><span class="stitek stitek--neutral">{s}</span></li>)}</ul>
+  <a class="tlacitko tlacitko--obrys tlacitko--mala" href={mapyUrl(p.adresa)} rel="noopener" target="_blank"><Ikona n="navigation" />Navigovat (Mapy.cz)<span class="sr-only"> – otevře se v novém okně</span></a>
+</article>

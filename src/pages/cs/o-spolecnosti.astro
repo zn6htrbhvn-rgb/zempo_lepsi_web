@@ -1,0 +1,51 @@
+---
+// O společnosti: úvodník předsedy představenstva beze změny slov, jen v kratších odstavcích; vedle fakta z téhož textu.
+import Zaklad from '../../layouts/Zaklad.astro';
+import Drobecky from '../../components/Drobecky.astro';
+import KonceptPoznamka from '../../components/KonceptPoznamka.astro';
+import { O_SPOLECNOSTI as T } from '../../data/obsah.js';
+import { FIRMA } from '../../data/firma.js';
+---
+<Zaklad title="O společnosti" description="ZEMPOMARKET a.s. Bečváry: ryze česká velkoobchodní firma od roku 1993. Centrála v Bečvárech a regionální střediska." aktivni="o-spolecnosti">
+  <Drobecky polozky={[{ text: 'Úvod', href: '/' }, { text: 'O společnosti' }]} />
+  <div class="wrap">
+    <header class="stranka-hlavicka">
+      <h1>O společnosti</h1>
+    </header>
+    <div class="dvousloupec">
+      <div class="obsah">
+        <p>{T.osloveni}</p>
+        {T.odstavce.map((o) => <p>{o}</p>)}
+        <p>{T.zaver}</p>
+        <p class="podpis">{T.podpis}</p>
+      </div>
+      <aside>
+        <figure class="foto-centrala">
+          <img src="/img/centrala-becvary.jpg" alt="Areál centrály ZEMPOMARKET v Bečvárech" width="305" height="100" />
+          <figcaption class="maly tlumene">Centrála Bečváry. Fotku ve vysokém rozlišení <em class="doplni-firma">doplní firma</em>, dnešní má 305 × 100 px.</figcaption>
+        </figure>
+        <div class="fakta">
+          <dl>
+            <div><dt>{FIRMA.od}</dt><dd>na trhu od roku 1993, ryze česká firma</dd></div>
+            <div><dt>10 000+</dt><dd>položek v nabídce</dd></div>
+            <div><dt>5</dt><dd>středisek sortimentu: železářství, hutní materiál, hutní druhovýrobky, elektromateriál, drogerie</dd></div>
+            <div><dt>1 + 3</dt><dd>centrála v Bečvárech a regionální střediska ve Velké Bystřici, Hrušovanech u Brna a Holicích</dd></div>
+            <div><dt>Doprava</dt><dd>vlastní kamionová doprava a ubytovací služby</dd></div>
+            <div><dt>Prodejna</dt><dd>maloobchodní prodejna v obci Bečváry</dd></div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+
+    <section class="sekce sekce--uzka" aria-labelledby="dotace">
+      <h2 id="dotace" class="h3">Kreativní voucher</h2>
+      <p class="text">{T.dotace}</p>
+      <div class="loga-dotace">
+        <img src="/img/dotace/financovano-eu.png" alt="Financováno Evropskou unií, NextGenerationEU" width="184" height="54" />
+        <img src="/img/dotace/narodni-plan-obnovy.png" alt="Národní plán obnovy" width="180" height="54" />
+        <span class="logo-chybi">Logo Ministerstva kultury<br /><em class="doplni-firma">doplní firma</em></span>
+      </div>
+      <KonceptPoznamka>Odstavec a loga zůstávají, publicita je povinná do konce roku 2026. Logo Ministerstva kultury je na dnešním webu oříznuté, proto ho tu nahrazuje rámeček. Dotovaný grafický návrh B2B e-shopu může s tímto konceptem kolidovat, viz <a href="/koncept#voucher">O konceptu</a>.</KonceptPoznamka>
+    </section>
+  </div>
+</Zaklad>

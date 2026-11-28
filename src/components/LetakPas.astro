@@ -1,0 +1,29 @@
+---
+import { LETAKY } from '../data/obsah.js';
+import { ZEMPO } from '../lib/config.js';
+import { formatDatum } from '../lib/format.js';
+import Ikona from './Ikona.astro';
+const l = LETAKY[0];
+const { jenPlatny = false } = Astro.props; // na úvodu jen když leták platí (plán)
+// výchozí stav podle data buildu; v prohlížeči ho přepne letak.js podle dnešního data
+const dnes = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Prague' }).format(new Date());
+const plati = dnes >= l.od && dnes <= l.do;
+---
+<section class={`letak-pas${plati ? '' : ' letak-pas--skoncil'}`} data-letak-od={l.od} data-letak-do={l.do} data-letak-jen-platny={jenPlatny ? '' : undefined} hidden={jenPlatny && !plati} aria-labelledby="letak-pas-nadpis">
+  <div class="wrap letak-pas__obsah" data-letak-plati hidden={!plati}>
+    <img class="letak-pas__nahled" src={l.nahled} alt={`Náhled první strany letáku ${l.mesic}`} width="104" height="147" loading="lazy" />
+    <div>
+      <h2 id="letak-pas-nadpis">Akční leták {l.mesic}</h2>
+      <p class="letak-pas__platnost">Platí {formatDatum(l.od)} – {formatDatum(l.do)}</p>
+    </div>
+    <div class="letak-pas__akce"><a class="tlacitko" href={ZEMPO + l.pdf}><Ikona n="file-text" />Otevřít leták (PDF)</a></div>
+  </div>
+  {!jenPlatny && <div class="wrap letak-pas__obsah" data-letak-skoncil hidden={plati}>
+    <span class="letak-pas__ikona"><Ikona n="calendar" /></span>
+    <div>
+      <h2 id={plati ? undefined : 'letak-pas-nadpis'}>Nový leták chystáme</h2>
+      <p>Leták {l.mesic} platil do {formatDatum(l.do)}. Nový obvykle vychází ve druhém týdnu měsíce.</p>
+    </div>
+    <div class="letak-pas__akce"><a class="tlacitko tlacitko--obrys" href="/cs/letak">Archiv letáků</a></div>
+  </div>}
+</section>

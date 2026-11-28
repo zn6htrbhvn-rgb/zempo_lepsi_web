@@ -1,0 +1,21 @@
+---
+import { radekHtml } from '../lib/render.js';
+const { polozky = [], id = 'vypis', popisek = 'Seznam zboží' } = Astro.props;
+---
+<div class="vypis">
+  <table class="vypis-tabulka" id={id}>
+    <caption class="sr-only">{popisek}</caption>
+    <thead>
+      <tr>
+        <th class="sl-foto"><span class="sr-only">Foto</span></th>
+        <th class="sl-nazev">Název zboží</th>
+        <th class="sl-cislo">Číslo</th>
+        <th class="sl-stitek"><span class="sr-only">Štítek</span></th>
+        <th class="vypis-mobil-meta" aria-hidden="true"></th>
+        <th class="sl-cena">Cena bez DPH</th>
+        <th class="sl-kosik">Množství</th>
+      </tr>
+    </thead>
+    <tbody data-vypis-telo set:html={polozky.map(radekHtml).join('')} />
+  </table>
+</div>

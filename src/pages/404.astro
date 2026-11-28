@@ -1,0 +1,21 @@
+---
+// Chyba 404: server vrací skutečný stav 404 (dnes neznámá adresa vrací 200 „Stránka neexistuje“).
+import Zaklad from '../layouts/Zaklad.astro';
+import Hledani from '../components/Hledani.astro';
+import { FIRMA, tel } from '../data/firma.js';
+---
+<Zaklad title="Stránka nenalezena">
+  <div class="wrap">
+    <header class="stranka-hlavicka">
+      <h1>Tahle stránka tu není</h1>
+      <p class="perex">Adresa je možná překlep, nebo stránka zanikla. Zkuste hledat v katalogu.</p>
+    </header>
+    <div class="velke-hledani"><Hledani id="hledani-404" velke /></div>
+    <ul class="tlacitka-radek" style="list-style:none;padding:0">
+      <li><a class="tlacitko" href="/cs/e-shop">E-shop</a></li>
+      <li><a class="tlacitko tlacitko--obrys" href="/cs/kontakty">Kontakty</a></li>
+      <li><a class="tlacitko tlacitko--obrys" href="/">Úvod</a></li>
+    </ul>
+    <p>Nebo zavolejte na centrálu: <a class="tel" href={tel(FIRMA.telefon)}>{FIRMA.telefon}</a></p>
+  </div>
+</Zaklad>

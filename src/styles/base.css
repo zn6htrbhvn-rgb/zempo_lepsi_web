@@ -1,0 +1,112 @@
+/* Písmo hostované u sebe (WOFF2, latin + latin-ext, 4 řezy). Licence OFL: /fonts/LICENSE-Barlow-OFL.txt */
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(/fonts/barlow-latin-ext-400-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(/fonts/barlow-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url(/fonts/barlow-latin-ext-500-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url(/fonts/barlow-latin-500-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Barlow Semi Condensed"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url(/fonts/barlow-semi-condensed-latin-ext-600-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Barlow Semi Condensed"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url(/fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Barlow Semi Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url(/fonts/barlow-semi-condensed-latin-ext-700-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Barlow Semi Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url(/fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+/* Záložní písmo se stejnými rozměry jako Barlow: dokud se Barlow nenačte, text se vykreslí
+   Arialem (Windows, macOS) nebo Liberation Sans (Linux) zmenšeným tak, aby po výměně nic neposkočilo.
+   Hodnoty jsou změřené v Chromiu na textu obchodních podmínek (šířka a výška řádku). */
+@font-face { font-family: "Barlow Fallback"; font-weight: 400 500;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  size-adjust: 95%; ascent-override: 105.3%; descent-override: 21.1%; line-gap-override: 0%; }
+@font-face { font-family: "Barlow Semi Condensed Fallback"; font-weight: 600 700;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
+  size-adjust: 82.5%; ascent-override: 121.2%; descent-override: 24.2%; line-gap-override: 0%; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 16px; }
+body {
+  margin: 0;
+  background: var(--zp-paper);
+  color: var(--zp-ink);
+  font-family: var(--font-text);
+  font-size: var(--fs-text);
+  line-height: var(--lh-text);
+  font-weight: 400;
+  overflow-wrap: break-word;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1 0 auto; }
+img, svg, video { max-width: 100%; height: auto; }
+img { display: block; }
+svg { flex-shrink: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+table { border-collapse: collapse; }
+[hidden] { display: none !important; }
+
+h1, h2, h3, h4 { font-family: var(--font-head); color: var(--zp-ink); margin: 0 0 var(--s4); font-weight: 600; text-wrap: balance; }
+h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: 700; color: var(--zp-green-dark); }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
+h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+h4 { font-size: var(--fs-text); line-height: 1.35; }
+p, ul, ol, dl, table, figure { margin: 0 0 var(--s4); }
+ul, ol { padding-left: 1.25em; }
+li + li { margin-top: var(--s1); }
+small, .maly { font-size: var(--fs-small); }
+strong, b { font-weight: 500; }
+
+a { color: var(--zp-green); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--zp-green-dark); text-decoration-thickness: 2px; }
+
+/* fokus je vždy vidět (dnes je vypnutý přes outline: 0) */
+:focus { outline: none; }
+:focus-visible { outline: var(--focus); outline-offset: 2px; border-radius: 2px; }
+
+.cisla, .tab { font-variant-numeric: tabular-nums; }
+.tlumene { color: var(--zp-ink-muted); }
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: var(--s4); top: -100px; z-index: 100;
+  background: var(--zp-yellow); color: var(--zp-ink); padding: var(--s2) var(--s4);
+  font-weight: 500; border-radius: var(--radius); text-decoration: none;
+}
+.skip-link:focus { top: var(--s2); }
+
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+.text { max-width: var(--measure); }
+.sekce { padding-block: var(--s7); }
+.sekce--uzka { padding-block: var(--s6); }
+.sekce + .sekce { padding-top: 0; }
+.sekce__hlavicka { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2) var(--s4); margin-bottom: var(--s5); }
+.sekce__hlavicka h2 { margin: 0; }
+.stranka-hlavicka { padding-top: var(--s6); padding-bottom: var(--s5); }
+.stranka-hlavicka h1 { margin-bottom: var(--s3); }
+.stranka-hlavicka .perex { font-size: 19px; color: var(--zp-ink-muted); max-width: var(--measure); margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  .koncept-pruh { background: none !important; color: #000 !important; border-bottom: 1px solid #000; }
+  .horni-lista, .hlavni-menu, .hlavicka__hledani, .hlavicka__akce, .paticka, .bez-tisku { display: none !important; }
+  body { background: #fff; }
+  a { color: #000; }
+}

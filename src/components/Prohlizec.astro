@@ -1,0 +1,16 @@
+---
+import Ikona from './Ikona.astro';
+---
+<dialog class="prohlizec" id="prohlizec" aria-label="Fotografie">
+  <div class="prohlizec__obraz"><img alt="" /></div>
+  <div class="prohlizec__lista">
+    <button type="button" data-predchozi><Ikona n="chevron-left" /><span class="sr-only">Předchozí</span></button>
+    <button type="button" data-dalsi><Ikona n="chevron-right" /><span class="sr-only">Další</span></button>
+    <p aria-live="polite"></p>
+    <button type="button" data-zavrit><Ikona n="x" /><span class="sr-only">Zavřít</span></button>
+  </div>
+</dialog>
+<script>
+  import { zapniGalerie } from '../scripts/galerie.js';
+  zapniGalerie();
+</script>

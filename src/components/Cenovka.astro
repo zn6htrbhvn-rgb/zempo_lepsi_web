@@ -1,0 +1,5 @@
+---
+import { cenovkaHtml } from '../lib/render.js';
+const { p, velikost = 'm' } = Astro.props;
+---
+<Fragment set:html={cenovkaHtml(p, velikost)} />

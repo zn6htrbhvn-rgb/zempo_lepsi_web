@@ -1,0 +1,93 @@
+---
+// Přihlášení (nová samostatná stránka). V ukázce se nic neověřuje: přihlášení se jen zapamatuje v prohlížeči.
+// Na dnešním webu má pole „číslo“ jméno pwd a „kód“ jméno usr; které z nich je tajné, potvrdí firma.
+import Zaklad from '../../layouts/Zaklad.astro';
+import Drobecky from '../../components/Drobecky.astro';
+import Ikona from '../../components/Ikona.astro';
+import KonceptPoznamka from '../../components/KonceptPoznamka.astro';
+import { FIRMA, tel } from '../../data/firma.js';
+---
+<Zaklad title="Přihlášení" description="Přihlášení registrovaných zákazníků do velkoobchodního e-shopu ZEMPOMARKET.">
+  <Drobecky polozky={[{ text: 'E-shop', href: '/cs/e-shop' }, { text: 'Přihlášení' }]} />
+  <div class="wrap">
+    <div class="dvousloupec prihlaseni">
+      <div>
+        <header class="stranka-hlavicka" style="padding-top:var(--s4)">
+          <h1 class="jen-neprihlaseni">Přihlášení do e-shopu</h1>
+          <h1 class="jen-prihlaseni">Můj účet</h1>
+        </header>
+
+        <form class="formular karta-formular jen-neprihlaseni" data-prihlaseni novalidate>
+          <p style="margin:0">E-shop mohou používat pouze registrovaní zákazníci a po přihlášení nakupovat za velkoobchodní ceny.</p>
+          <div class="pole">
+            <label for="p-cislo">Zákaznické číslo</label>
+            <input id="p-cislo" name="cislo" type="text" inputmode="numeric" autocomplete="username" required aria-describedby="p-cislo-ch" />
+            <p class="pole__chyba" id="p-cislo-ch" hidden><Ikona n="circle-alert" />Vyplňte zákaznické číslo.</p>
+          </div>
+          <div class="pole">
+            <label for="p-kod">Kód</label>
+            <div class="pole__heslo">
+              <input id="p-kod" name="kod" type="password" autocomplete="current-password" required aria-describedby="p-kod-ch" />
+              <button class="tlacitko tlacitko--obrys" type="button" data-zobrazit-kod aria-controls="p-kod" aria-pressed="false">Zobrazit</button>
+            </div>
+            <p class="pole__chyba" id="p-kod-ch" hidden><Ikona n="circle-alert" />Vyplňte kód.</p>
+          </div>
+          <div><button class="tlacitko" type="submit">Přihlásit</button></div>
+          <KonceptPoznamka>V ukázce se nic neověřuje, přihlásí vás jakékoli číslo a kód. Přihlášení se pamatuje jen v tomto prohlížeči. Firma potvrdí, které ze dvou polí je tajné.</KonceptPoznamka>
+        </form>
+
+        <div class="karta-formular jen-prihlaseni">
+          <p>Jste přihlášeni jako zákazník č. <strong data-ucet-cislo>…</strong> (ukázkový účet).</p>
+          <p class="tlacitka-radek">
+            <a class="tlacitko" href="/cs/e-shop">Do e-shopu</a>
+            <a class="tlacitko tlacitko--obrys" href="/cs/kosik">Košík</a>
+            <button class="tlacitko tlacitko--obrys" type="button" data-odhlasit>Odhlásit</button>
+          </p>
+        </div>
+      </div>
+
+      <aside class="fakta" aria-labelledby="registrace-nadpis">
+        <h2 id="registrace-nadpis" class="h3">Ještě nemáte účet?</h2>
+        <p>Registrovat se mohou jen podnikatelé s IČO: firmy, živnostníci a instituce. Registrovaní zákazníci se přihlašují zákaznickým číslem a kódem.</p>
+        <p><a class="tlacitko tlacitko--obrys" href="/cs/registrace">Registrace</a></p>
+        <p class="maly tlumene" style="margin:0">Potřebujete poradit? Centrála: <a class="tel" href={tel(FIRMA.telefon)}>{FIRMA.telefon}</a></p>
+      </aside>
+    </div>
+  </div>
+</Zaklad>
+
+<script>
+  import { ucet, prihlas, odhlas } from '../../scripts/ucet.js';
+
+  const form = document.querySelector('[data-prihlaseni]');
+  const ukazCislo = () => document.querySelectorAll('[data-ucet-cislo]').forEach((el) => { el.textContent = ucet()?.cislo ?? ''; });
+  ukazCislo();
+
+  const kod = document.getElementById('p-kod');
+  document.querySelector('[data-zobrazit-kod]')?.addEventListener('click', (e) => {
+    const b = e.currentTarget;
+    const videt = kod.type === 'password';
+    kod.type = videt ? 'text' : 'password';
+    b.textContent = videt ? 'Skrýt' : 'Zobrazit';
+    b.setAttribute('aria-pressed', String(videt));
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let prvniChyba = null;
+    for (const [id, ch] of [['p-cislo', 'p-cislo-ch'], ['p-kod', 'p-kod-ch']]) {
+      const i = document.getElementById(id);
+      const prazdne = !i.value.trim();
+      i.closest('.pole').classList.toggle('je-chyba', prazdne);
+      i.setAttribute('aria-invalid', String(prazdne));
+      document.getElementById(ch).hidden = !prazdne;
+      if (prazdne && !prvniChyba) prvniChyba = i;
+    }
+    if (prvniChyba) { prvniChyba.focus(); return; }
+    prihlas(document.getElementById('p-cislo').value);
+    const zpet = new URLSearchParams(location.search).get('zpet');
+    location.href = zpet && zpet.startsWith('/') && !zpet.startsWith('//') ? zpet : '/cs/e-shop';
+  });
+
+  document.querySelector('[data-odhlasit]')?.addEventListener('click', () => { odhlas(); ukazCislo(); document.getElementById('p-cislo')?.focus(); });
+</script>

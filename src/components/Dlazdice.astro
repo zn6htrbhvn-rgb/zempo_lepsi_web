@@ -1,0 +1,19 @@
+---
+import meta from '../data/katalog-meta.json';
+import { VSECHNY_KATEGORIE } from '../lib/config.js';
+import { polozek } from '../lib/format.js';
+import Ikona from './Ikona.astro';
+const pocet = Object.fromEntries(meta.kategorie.map((k) => [k.slug, k.pocet]));
+const { nadpisUroven = 3 } = Astro.props;
+---
+<ul class="mrizka mrizka--dlazdice" style="list-style:none;padding:0">
+  {VSECHNY_KATEGORIE.map((k) => (
+    <li style="margin:0">
+      <a class="dlazdice" href={`/cs/e-shop/${k.slug}`}>
+        <span class="dlazdice__ikona"><Ikona n={k.ikona} velka /></span>
+        <span><span class="dlazdice__nazev" role="heading" aria-level={nadpisUroven}>{k.nazev}</span><span class="dlazdice__pocet">{polozek(pocet[k.slug])}</span></span>
+        <Ikona n="chevron-right" />
+      </a>
+    </li>
+  ))}
+</ul>

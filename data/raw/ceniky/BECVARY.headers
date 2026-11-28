@@ -1,0 +1,18 @@
+HTTP/1.1 200 Connection Established
+
+HTTP/2 200 
+date: Fri, 27 Nov 2026 16:12:05 GMT
+content-type: application/vnd.ms-excel
+content-length: 1807101
+server: cloudflare
+last-modified: Thu, 26 Nov 2026 23:19:37 GMT
+etag: "20f380-1b92fd-661362d55f440"
+accept-ranges: bytes
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=Sbe7Bs85tyFE5lzVyWRCN79EP%2BilZgdpE5H3ZPTOIQip%2B2fZHpIJm8CmBG9PEEH%2BcGsopSO8BjwyQ9eqlDkcfy%2Fv971zZu8luj3qBCkwplSNwLA0T0Chi%2Ff93b1AjVU%3D"}]}
+age: 2431
+cache-control: max-age=14400
+cf-cache-status: HIT
+cf-ray: a6126994ef5e6bf7-CMH
+alt-svc: h3=":443"; ma=86400
+

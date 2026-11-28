@@ -1,0 +1,5 @@
+---
+import { stitekHtml } from '../lib/render.js';
+const { s } = Astro.props;
+---
+<Fragment set:html={stitekHtml(s)} />

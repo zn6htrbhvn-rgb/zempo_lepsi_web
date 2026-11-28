@@ -1,0 +1,48 @@
+---
+// E-shop: výhodné nabídky. Záložky opravdu filtrují (dnes vrací všech 98 položek jen v jiném pořadí).
+// Staré odkazy ?sort=super|akce|sale|new dál fungují, jsou to přímo odkazy záložek.
+import Zaklad from '../../../layouts/Zaklad.astro';
+import Drobecky from '../../../components/Drobecky.astro';
+import Dlazdice from '../../../components/Dlazdice.astro';
+import EshopVypis from '../../../components/EshopVypis.astro';
+import katalog from '../../../data/katalog.json';
+import meta from '../../../data/katalog-meta.json';
+import { KATEGORIE, STITKY, PORADI_STITKU } from '../../../lib/config.js';
+import { RAZENI } from '../../../lib/render.js';
+import { formatCislo } from '../../../lib/format.js';
+
+const nabidky = katalog.filter((p) => p.stitek).sort(RAZENI.vychozi.fn);
+const kategorie = KATEGORIE.map((k) => k.slug);
+const vlozit = {
+  kategorie,
+  polozky: nabidky.map((p) => [p.id, p.nazev, p.erp, kategorie.indexOf(p.kat), p.cena, p.akcni, p.mj, p.stitek, p.foto, p.dph]),
+};
+const zalozky = [{ sort: null, text: 'Vše', n: nabidky.length }, ...PORADI_STITKU.map((s) => ({ sort: s, text: STITKY[s].mnozne, n: nabidky.filter((p) => p.stitek === s).length }))];
+---
+<Zaklad title="E-shop: výhodné nabídky" description={`Velkoobchodní e-shop ZEMPOMARKET: ${formatCislo(meta.celkem)} položek v 5 kategoriích, výhodné nabídky Super cena a Výprodej. Jen pro podnikatele, ceny bez DPH.`} aktivni="eshop" eshop>
+  <Drobecky polozky={[{ text: 'E-shop' }]} />
+  <div class="wrap">
+    <header class="stranka-hlavicka stranka-hlavicka--eshop">
+      <h1>E-shop</h1>
+      <p class="perex">{formatCislo(meta.celkem)} položek v 5 kategoriích. Ceny vidí všichni, nakupují registrovaní podnikatelé. Všechny ceny jsou bez DPH.</p>
+    </header>
+    <section aria-labelledby="eshop-kategorie" class="sekce--uzka" style="padding-top:0">
+      <h2 id="eshop-kategorie" class="sr-only">Kategorie</h2>
+      <Dlazdice />
+    </section>
+    <section aria-labelledby="eshop-nabidky" class="sekce sekce--uzka">
+      <h2 id="eshop-nabidky">Výhodné nabídky</h2>
+      <ul class="zalozky" data-zalozky aria-label="Druh nabídky">
+        {zalozky.map((z) => (
+          <li><a href={z.sort ? `?sort=${z.sort}` : '/cs/e-shop'} data-sort={z.sort ?? ''} aria-current={z.sort === null ? 'page' : undefined}>{z.text} <span class="pocet">{z.n}</span></a></li>
+        ))}
+      </ul>
+      <EshopVypis polozky={nabidky} zdroj="vlozeno" kat="vyhodne" vlozit={vlozit} popisek="Výhodné nabídky">
+        <Fragment slot="prazdno">
+          <h3>Teď tu nic není</h3>
+          <p>V této nabídce zrovna nemáme žádné položky. Aktuální akce najdete v <a href="/cs/letak">akčním letáku</a>, nebo se podívejte na ostatní záložky.</p>
+        </Fragment>
+      </EshopVypis>
+    </section>
+  </div>
+</Zaklad>

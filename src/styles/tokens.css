@@ -1,0 +1,67 @@
+/*
+  Design tokeny konceptu zempo.cz (plán, sekce Barevná paleta a Typografie).
+  Jediné místo s barvami, písmy a rozměry. Kdyby firma chtěla použít svůj návrh
+  z Kreativních voucherů, mění se tento soubor, ne komponenty.
+*/
+:root {
+  /* 11 barev změřených z originálu + 2 nové šedé */
+  --zp-green-brand: #008f36;  /* logo, ikony, nadpisy od 24 px (4,2:1, jen velký text) */
+  --zp-green: #346b3c;        /* lišta menu, tlačítka, odkazy (6,3:1) */
+  --zp-green-dark: #1e5b27;   /* horní lišta, patička, hover, fokus (8,1:1) */
+  --zp-yellow-light: #fbe475; /* písmo v zelené liště (5,0:1 na #346b3c) */
+  --zp-yellow: #ffc92d;       /* Pronájem, cenovky, štítek Akce */
+  --zp-yellow-pale: #fff3b5;  /* pás s letákem, informační boxy */
+  --zp-red: #e2031c;          /* akční ceny, štítek Super cena; ne nadpisy */
+  --zp-ink: #231f20;          /* hlavní text (16,3:1) */
+  --zp-ink-muted: #5c5a57;    /* vedlejší text (6,9:1) */
+  --zp-paper: #fcfbf6;        /* pozadí stránek (tón papírové textury) */
+  --zp-sage: #eef3ee;         /* hlavičky tabulek, panel filtrů */
+  --zp-line: #d4d3d4;         /* dělicí čáry */
+  --zp-field: #767676;        /* rámečky polí (4,5:1) */
+  /* 2 barvy štítků */
+  --zp-badge-sale: #b45309;   /* Výprodej, bílý text 5,0:1 */
+  --zp-badge-new: #0b5cad;    /* Novinka, bílý text 6,7:1 */
+  --zp-white: #ffffff;
+
+  /* písmo: Barlow (text, tabulky), Barlow Semi Condensed (nadpisy, menu, ceny) */
+  --font-text: "Barlow", "Barlow Fallback", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-head: "Barlow Semi Condensed", "Barlow Semi Condensed Fallback", "Barlow", "Arial Narrow", system-ui, sans-serif;
+
+  --fs-h1: 40px;  --lh-h1: 1.1;
+  --fs-h2: 28px;  --lh-h2: 1.2;
+  --fs-h3: 21px;  --lh-h3: 1.3;
+  --fs-menu: 18px;
+  --fs-text: 17px; --lh-text: 1.55;
+  --fs-table: 15px; --lh-table: 1.4;
+  --fs-small: 14px;
+  --fs-price-s: 22px;
+  --fs-price-m: 30px;
+  --fs-price-l: 40px;
+
+  /* rozměry */
+  --radius: 6px;        /* pole a tlačítka */
+  --radius-tag: 8px;    /* cenovka */
+  --radius-badge: 4px;
+  --touch: 44px;        /* minimální dotykový cíl */
+  --max: 1280px;        /* max. šířka obsahu */
+  --measure: 70ch;      /* max. délka řádku textu */
+  --gutter: 16px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+
+  --focus: 2px solid var(--zp-green-dark);
+  --shadow-menu: 0 8px 24px rgba(35, 31, 32, 0.18); /* jediný stín: rozbalené menu */
+}
+
+@media (min-width: 600px) {
+  :root { --gutter: 24px; }
+}
+
+@media (max-width: 599px) {
+  :root {
+    --fs-h1: 30px;
+    --fs-h2: 24px;
+    --fs-h3: 19px;
+    --fs-price-m: 26px;
+    --fs-price-l: 34px;
+  }
+}

@@ -1,0 +1,28 @@
+---
+import Hledani from './Hledani.astro';
+import Ikona from './Ikona.astro';
+const { eshop = false, q, rozsah } = Astro.props;
+---
+<header class={`hlavicka${eshop ? ' hlavicka--eshop' : ''}`}>
+  <div class="wrap hlavicka__radek">
+    <a class="hlavicka__logo" href="/" aria-label="ZEMPOMARKET, úvodní stránka">
+      <img src="/img/logo-zempomarket.svg" alt="ZEMPOMARKET akciová společnost Bečváry, velkoobchod" width="290" height="59" />
+    </a>
+    <div class="hlavicka__hledani" id="hlavicka-hledani">
+      <Hledani id="hledani" q={q} rozsah={rozsah} />
+    </div>
+    <nav class="hlavicka__akce" aria-label="Účet a košík">
+      {!eshop && (
+        <button type="button" class="hlavicka__odkaz hlavicka__mobil" data-prepnout-hledani aria-expanded="false" aria-controls="hlavicka-hledani">
+          <Ikona n="search" /><span class="sr-only">Hledat</span>
+        </button>
+      )}
+      <a class="hlavicka__odkaz jen-neprihlaseni" href="/cs/prihlaseni"><Ikona n="user" /><span class="text-desktop">Přihlásit</span><span class="sr-only">Přihlásit</span></a>
+      <a class="hlavicka__odkaz jen-prihlaseni" href="/cs/prihlaseni" data-ucet-jmeno><Ikona n="user" /><span class="text-desktop">Můj účet</span><span class="sr-only">Můj účet</span></a>
+      <a class="hlavicka__odkaz" href="/cs/kosik"><Ikona n="shopping-cart" /><span class="text-desktop">Košík</span><span class="sr-only">Košík, položek:</span><span class="pocet-kosik" data-pocet-kosik data-pocet="0">0</span></a>
+      <button type="button" class="hlavicka__odkaz hlavicka__mobil" data-otevrit-menu aria-haspopup="dialog" aria-controls="zasuvka">
+        <Ikona n="menu" /><span class="sr-only">Menu</span>
+      </button>
+    </nav>
+  </div>
+</header>

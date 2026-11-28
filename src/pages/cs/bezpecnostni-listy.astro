@@ -1,0 +1,64 @@
+---
+// Bezpečnostní listy: v ukázce 1. strana (50 z 1 353), čitelné názvy místo názvů souborů, hledání podle názvu i čísla.
+// Odkaz na položku e-shopu jen tam, kde sedí číslo i značka (src/lib/bezplist.js).
+import Zaklad from '../../layouts/Zaklad.astro';
+import Drobecky from '../../components/Drobecky.astro';
+import Ikona from '../../components/Ikona.astro';
+import KonceptPoznamka from '../../components/KonceptPoznamka.astro';
+import { BEZPECNOSTNI_LISTY, BEZPECNOSTNI_LISTY_CELKEM } from '../../data/obsah.js';
+import { ZEMPO } from '../../lib/config.js';
+import { formatCislo, normalizuj, produktUrl } from '../../lib/format.js';
+import { listyProPolozku } from '../../lib/bezplist.js';
+import katalog from '../../data/katalog.json';
+const podleId = new Map(katalog.map((p) => [p.id, p]));
+const listy = BEZPECNOSTNI_LISTY.map((l) => {
+  const p = podleId.get(l.cislo);
+  const polozka = p && listyProPolozku(p).some((x) => x.soubor === l.soubor) ? p : null;
+  return { ...l, polozka, hledat: normalizuj(`${l.cislo} ${l.nazev} ${polozka?.nazev ?? ''}`) };
+});
+---
+<Zaklad title="Bezpečnostní listy" description="Bezpečnostní listy výrobků ZEMPOMARKET ve formátu PDF.">
+  <Drobecky polozky={[{ text: 'Úvod', href: '/' }, { text: 'Bezpečnostní listy' }]} />
+  <div class="wrap">
+    <header class="stranka-hlavicka">
+      <h1>Bezpečnostní listy</h1>
+      <p class="perex">{formatCislo(BEZPECNOSTNI_LISTY_CELKEM)} listů ve formátu PDF. Hledejte podle názvu nebo čísla položky.</p>
+    </header>
+    <div class="pole bl-hledani">
+      <label for="bl-q">Hledat v bezpečnostních listech</label>
+      <input id="bl-q" type="search" placeholder="např. savo nebo 20129" autocomplete="off" aria-describedby="bl-pocet" />
+      <p class="pole__napoveda" id="bl-pocet" aria-live="polite">{listy.length} listů</p>
+    </div>
+    <ul class="bl-seznam" data-bl-seznam>
+      {listy.map((l) => (
+        <li data-hledat={l.hledat}>
+          <span class="cislo">{l.cislo}</span>
+          <span>
+            <a href={ZEMPO + l.pdf} rel="noopener"><Ikona n="file-text" />{l.nazev}</a>
+            {l.polozka && <><br /><a class="maly" href={produktUrl(l.polozka)}>Položka v e-shopu: {l.polozka.nazev}</a></>}
+          </span>
+        </li>
+      ))}
+    </ul>
+    <p data-bl-nic hidden>Na této ukázkové straně nic takového není. Celý seznam {formatCislo(BEZPECNOSTNI_LISTY_CELKEM)} listů bude v ostré verzi.</p>
+    <KonceptPoznamka>V ukázce je jen první strana z 28 (50 listů), celý seznam přibude v ostré verzi. PDF zůstávají na dnešním webu. Některé listy jsou dvakrát pod různým názvem (např. 20297 RAID a RAIT mravenci), firmě doporučíme úklid.</KonceptPoznamka>
+  </div>
+</Zaklad>
+
+<script>
+  import { normalizuj } from '../../lib/format.js';
+  const input = document.getElementById('bl-q');
+  const polozky = [...document.querySelectorAll('[data-bl-seznam] li')];
+  const pocet = document.getElementById('bl-pocet');
+  const nic = document.querySelector('[data-bl-nic]');
+  input.addEventListener('input', () => {
+    const slova = normalizuj(input.value).split(' ').filter(Boolean);
+    let n = 0;
+    for (const li of polozky) {
+      const ok = slova.every((s) => li.dataset.hledat.includes(s));
+      li.hidden = !ok; if (ok) n++;
+    }
+    pocet.textContent = `${n} ${n === 1 ? 'list' : n >= 2 && n <= 4 ? 'listy' : 'listů'}`;
+    nic.hidden = n > 0;
+  });
+</script>

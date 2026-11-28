@@ -1,0 +1,53 @@
+---
+// Ceníky: stejné soubory XLS na stejných adresách (/docs/ceniky/…), nově s velikostí, datem aktualizace a počtem řádků.
+import Zaklad from '../../layouts/Zaklad.astro';
+import Drobecky from '../../components/Drobecky.astro';
+import Ikona from '../../components/Ikona.astro';
+import KonceptPoznamka from '../../components/KonceptPoznamka.astro';
+import meta from '../../data/katalog-meta.json';
+import { formatCislo, velikostSouboru } from '../../lib/format.js';
+const cas = new Intl.DateTimeFormat('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Prague' });
+const poradi = ['zelezarstvi', 'drogerie', 'hutni-materialy', 'elektro', 'hutni-druhovyrobky', 'cely-sortiment'];
+const soubory = poradi.map((s) => meta.kategorie.find((k) => k.slug === s));
+const sloupce = [
+  ['CISPOL', 'číslo položky (stejné jako v e-shopu)'],
+  ['NAZPOL', 'název položky z ERP'],
+  ['OBCH_CENA', 'obchodní cena bez DPH'],
+  ['PROD_CENA', 'prodejní cena bez DPH'],
+  ['DPH_PROC', 'sazba DPH v %'],
+  ['ODBYT', 'číslo střediska (500 železářství, 501 drogerie, 502 hutní materiál, 503 elektro, 504 hutní druhovýrobky)'],
+  ['MJ', 'měrná jednotka (KS, KG, M …)'],
+  ['SKLADEM', 'A = ano, N = ne'],
+];
+---
+<Zaklad title="Ceníky ke stažení" description="Ceníky ZEMPOMARKET ve formátu XLS podle sortimentu, aktualizované každou noc." aktivni="ceniky">
+  <Drobecky polozky={[{ text: 'Úvod', href: '/' }, { text: 'Ceníky' }]} />
+  <div class="wrap">
+    <header class="stranka-hlavicka">
+      <h1>Ceníky ke stažení</h1>
+      <p class="perex">Ceníky v Excelu (XLS) podle sortimentu. Ceny jsou bez DPH.</p>
+    </header>
+    <table class="soubory">
+      <caption class="sr-only">Ceníky ke stažení</caption>
+      <thead><tr><th scope="col">Sortiment</th><th scope="col">Soubor</th><th scope="col">Položek</th><th scope="col">Velikost</th><th scope="col">Aktualizováno</th></tr></thead>
+      <tbody>
+        {soubory.map((k) => (
+          <tr>
+            <td class="nazev">{k.nazev}</td>
+            <td><a class="soubor-odkaz" href={`/docs/ceniky/${k.soubor}`} download><Ikona n="file-spreadsheet" />{k.soubor}</a></td>
+            <td class="meta">{formatCislo(k.vCeniku)} řádků</td>
+            <td class="meta">{velikostSouboru(k.velikost)}</td>
+            <td class="meta"><time datetime={k.zmena}>{cas.format(new Date(k.zmena))}</time></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <section class="sekce sekce--uzka" aria-labelledby="sloupce">
+      <h2 id="sloupce" class="h3">Co znamenají sloupce</h2>
+      <dl class="parametry">
+        {sloupce.map(([s, v]) => <><dt><code>{s}</code></dt><dd>{v}</dd></>)}
+      </dl>
+      <KonceptPoznamka>Význam sloupců je odvozený z obsahu souborů, potvrdí firma. Soubory se mění každou noc (export z ERP), datum je čas poslední změny souboru. Kopie v této ukázce jsou ze dne 27. 11. 2026. Drogerie má v ceníku o 879 řádků víc než e-shop (názvy začínající „V-“ a „D-“).</KonceptPoznamka>
+    </section>
+  </div>
+</Zaklad>

@@ -1,0 +1,95 @@
+---
+// Úvod: za pár vteřin říct, kdo Zempo je, a pustit nákupčího rovnou k hledání (plán, Stránka po stránce).
+import Zaklad from '../layouts/Zaklad.astro';
+import Hledani from '../components/Hledani.astro';
+import LetakPas from '../components/LetakPas.astro';
+import Dlazdice from '../components/Dlazdice.astro';
+import Ikona from '../components/Ikona.astro';
+import katalog from '../data/katalog.json';
+import meta from '../data/katalog-meta.json';
+import { POBOCKY, mapyUrl, tel } from '../data/firma.js';
+import { ZPRAVY, PRONAJEM } from '../data/obsah.js';
+import { kartaHtml, RAZENI } from '../lib/render.js';
+import { formatDatum } from '../lib/format.js';
+const superCena = katalog.filter((p) => p.stitek === 'super').sort(RAZENI.nazev.fn);
+const vyhodne = Object.values(meta.stitky).reduce((a, b) => a + b, 0);
+const zpravy = [...ZPRAVY].sort((a, b) => b.datum.localeCompare(a.datum)).slice(0, 3);
+---
+<Zaklad title="Velkoobchod železářství, hutního materiálu, elektra a drogerie">
+  <section class="uvod-hero">
+    <div class="wrap">
+      <h1>Velkoobchod železářství, hutního materiálu, elektra a drogerie</h1>
+      <p class="perex">Přes 10 000 položek pro podnikatele. Centrála v Bečvárech a 3 regionální střediska. Zboží rozvážíme podle týdenního rozvozního plánu a dopravu hradíme my.</p>
+      <div class="uvod-hero__hledani"><Hledani id="hledani-uvod" velke /></div>
+      <p class="uvod-hero__pod">Hledá se i bez diakritiky a podle čísla položky. Ceny vidí všichni, nakupují <a href="/cs/registrace">registrovaní podnikatelé</a>.</p>
+    </div>
+  </section>
+
+  <LetakPas jenPlatny />
+
+  <section class="sekce" aria-labelledby="uvod-sortiment">
+    <div class="wrap">
+      <div class="sekce__hlavicka"><h2 id="uvod-sortiment">Sortiment</h2><a href="/cs/ceniky">Ceníky ke stažení (XLS)</a></div>
+      <Dlazdice />
+    </div>
+  </section>
+
+  <section class="sekce" aria-labelledby="uvod-super">
+    <div class="wrap">
+      <div class="sekce__hlavicka"><h2 id="uvod-super">Super cena</h2><a href="/cs/e-shop">Všechny výhodné nabídky ({vyhodne})</a></div>
+      <div class="mrizka mrizka--produkty" set:html={superCena.map(kartaHtml).join('')} />
+    </div>
+  </section>
+
+  <section class="sekce" aria-labelledby="uvod-nakup">
+    <div class="wrap">
+      <div class="sekce__hlavicka"><h2 id="uvod-nakup">Jak u nás nakoupit</h2><a href="/cs/e-shop/jak-objednat">Celý návod</a></div>
+      <ol class="kroky kroky--vodorovne">
+        <li><div><h3>Registrace</h3><p>Jen pro podnikatele s IČO.</p><a href="/cs/registrace">Registrovat se</a></div></li>
+        <li><div><h3>Přihlášení</h3><p>Zákaznickým číslem a kódem.</p><a href="/cs/prihlaseni">Přihlásit se</a></div></li>
+        <li><div><h3>Objednávka</h3><p>V e-shopu, telefonem, e-mailem, faxem nebo na prodejně.</p><a href="/cs/kontakty">Kontakty na odbyt</a></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sekce" aria-labelledby="uvod-pobocky">
+    <div class="wrap uvod-dva">
+      <div>
+        <div class="sekce__hlavicka"><h2 id="uvod-pobocky">Pobočky</h2><a href="/cs/pobocky">Všechny údaje</a></div>
+        <ul class="pobocky-radky">
+          {POBOCKY.map((p) => (
+            <li>
+              <div><a class="pobocky-radky__nazev" href={`/cs/pobocky#${p.id}`}>{p.nazev}</a><span class="tlumene maly">{p.typ} · {p.adresa}</span></div>
+              <a class="tel" href={tel(p.telefony[0])}><Ikona n="phone" />{p.telefony[0]}</a>
+              <a class="pobocky-radky__mapa" href={mapyUrl(p.adresa)} target="_blank" rel="noopener"><Ikona n="map-pin" />Mapa<span class="sr-only"> {p.nazev} – otevře se v novém okně</span></a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <div class="sekce__hlavicka"><h2 id="uvod-zpravy">Zprávy</h2><a href="/cs/zpravy">Všechny zprávy</a></div>
+        <ul class="zpravy-seznam" aria-labelledby="uvod-zpravy">
+          {zpravy.map((z) => (
+            <li class="zprava-karta">
+              <time datetime={z.datum}>{formatDatum(z.datum)}</time>
+              <h3><a href={`/cs/zpravy#${z.slug}`}>{z.nadpis}</a></h3>
+              <p>{z.perex}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="pronajem-pas" aria-labelledby="uvod-pronajem">
+    <div class="wrap">
+      <div class="sekce__hlavicka"><h2 id="uvod-pronajem">Pronájem skladů</h2><a href="/cs/pronajem">Parametry, fotky a poptávka</a></div>
+      <p style="max-width:var(--measure)">{PRONAJEM.uvod}</p>
+      <ul class="mrizka" style="list-style:none;padding:0;margin:0">
+        {PRONAJEM.arealy.map((a) => (
+          <li style="margin:0"><a class="pronajem-pas__areal" href={`/cs/pronajem#${a.id}`}><strong>{a.nazev}</strong><span>{a.klic}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Zaklad>

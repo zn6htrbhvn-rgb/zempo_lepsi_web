@@ -1,0 +1,13 @@
+---
+import { FIRMA, tel } from '../data/firma.js';
+import Ikona from './Ikona.astro';
+---
+<section class="horni-lista" aria-label="Pro podnikatele, telefon na centrálu">
+  <div class="wrap">
+    <p style="margin:0">
+      <span class="horni-lista__dlouze">Velkoobchod jen pro podnikatele, ceny bez DPH</span>
+      <span class="horni-lista__kratce">Jen pro podnikatele</span>
+    </p>
+    <a href={tel(FIRMA.telefon)}><Ikona n="phone" /><span class="horni-lista__dlouze">Centrála&nbsp;</span>{FIRMA.telefon}</a>
+  </div>
+</section>
