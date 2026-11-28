@@ -1,0 +1,111 @@
+---
+// Detail produktu (nová stránka): vlastní adresa pro každou z 10 419 položek e-shopu.
+// Údaje jen z ceníku XLS a výpisu e-shopu. Popisy a parametry na dnešním webu nejsou, proto tu nejsou ani zde.
+import Zaklad from '../../../../layouts/Zaklad.astro';
+import Drobecky from '../../../../components/Drobecky.astro';
+import Ikona from '../../../../components/Ikona.astro';
+import KonceptPoznamka from '../../../../components/KonceptPoznamka.astro';
+import katalog from '../../../../data/katalog.json';
+import { KATEGORIE, STITKY, ZEMPO } from '../../../../lib/config.js';
+import { cenovkaHtml, fotoHtml, mnozstviHtml, stitekHtml } from '../../../../lib/render.js';
+import { formatCena, normalizuj, produktUrl, zaJednotku } from '../../../../lib/format.js';
+import { listyProPolozku } from '../../../../lib/bezplist.js';
+import { odbytKategorie, tel, FIRMA } from '../../../../data/firma.js';
+
+export function getStaticPaths() {
+  // „Další položky“: stejná kategorie a stejné první slovo názvu (např. všechny „Souprava …“)
+  const prvniSlovo = (p) => normalizuj(p.nazev).split(' ')[0];
+  const skupiny = new Map();
+  for (const p of katalog) {
+    const klic = `${p.kat}|${prvniSlovo(p)}`;
+    if (!skupiny.has(klic)) skupiny.set(klic, []);
+    skupiny.get(klic).push(p);
+  }
+  const collator = new Intl.Collator('cs', { sensitivity: 'base', numeric: true });
+  for (const s of skupiny.values()) s.sort((a, b) => collator.compare(a.nazev, b.nazev));
+  return katalog.map((p) => {
+    const url = produktUrl(p).split('/');
+    const skupina = skupiny.get(`${p.kat}|${prvniSlovo(p)}`);
+    const i = skupina.indexOf(p);
+    // okolí položky v abecedním pořadí skupiny, max. 6
+    const od = Math.max(0, Math.min(i - 3, skupina.length - 7));
+    const dalsi = skupina.slice(od, od + 7).filter((x) => x !== p).slice(0, 6);
+    return { params: { kategorie: url[3], produkt: url[4] }, props: { p, dalsi, vSkupine: skupina.length, slovo: p.nazev.split(' ')[0] } };
+  });
+}
+
+const { p, dalsi, vSkupine, slovo } = Astro.props;
+const kat = KATEGORIE.find((k) => k.slug === p.kat);
+const listy = listyProPolozku(p);
+const odbyt = odbytKategorie(p.kat);
+const cena = p.akcni ?? p.cena;
+const erpJine = p.erp !== p.nazev;
+---
+<Zaklad title={`${p.nazev}, č. ${p.id}`} description={`${p.nazev} (č. ${p.id}): ${formatCena(cena)} ${zaJednotku(p.mj)}. ${kat.nazev} ve velkoobchodě ZEMPOMARKET a.s. Bečváry.`} aktivni="eshop" eshop>
+  <Drobecky polozky={[{ text: 'E-shop', href: '/cs/e-shop' }, { text: kat.nazev, href: `/cs/e-shop/${kat.slug}` }, { text: p.nazev }]} />
+  <div class="wrap">
+    <article class="detail">
+      <div class="detail__foto">
+        <Fragment set:html={fotoHtml(p, '', 480)} />
+        {p.stitek && <span class="detail__stitek" set:html={stitekHtml(p.stitek)} />}
+      </div>
+      <div class="detail__info">
+        <h1>{p.nazev}</h1>
+        {erpJine && <p class="detail__erp">Název v ceníku: <span class="cisla">{p.erp}</span></p>}
+        <div class="detail__cena" set:html={cenovkaHtml(p, 'l')} />
+
+        <div class="detail__nakup jen-prihlaseni" set:html={mnozstviHtml(p, { text: true })} />
+        <div class="vyzva-prihlaseni jen-neprihlaseni">
+          <p><strong>Nakupovat mohou registrovaní podnikatelé.</strong> Po přihlášení přidáte položku do košíku.</p>
+          <div class="vyzva-prihlaseni__tlacitka"><a class="tlacitko tlacitko--mala" href="/cs/prihlaseni">Přihlásit</a><a class="tlacitko tlacitko--obrys tlacitko--mala" href="/cs/registrace">Registrace</a></div>
+        </div>
+
+        <dl class="parametry">
+          <dt>Číslo položky</dt><dd>{p.id}</dd>
+          <dt>Kategorie</dt><dd><a href={`/cs/e-shop/${kat.slug}`}>{kat.nazev}</a></dd>
+          <dt>Měrná jednotka</dt><dd>{p.mj}</dd>
+          <dt>Sazba DPH</dt><dd>{p.dph} %</dd>
+          {p.stitek && <><dt>Nabídka</dt><dd>{STITKY[p.stitek].nazev}{p.akcni != null && <>, běžná cena {formatCena(p.cena)}</>}</dd></>}
+        </dl>
+
+        {listy.length > 0 && (
+          <div class="detail__listy">
+            <h2 class="h3">Bezpečnostní list</h2>
+            <ul class="seznam-souboru">
+              {listy.map((l) => (
+                <li><a href={`${ZEMPO}${l.pdf}`} rel="noopener"><Ikona n="file-text" />{l.nazev}</a> <span class="tlumene maly">PDF na dnešním webu, soubor {l.soubor}.pdf</span></li>
+              ))}
+            </ul>
+            <KonceptPoznamka>List je přiřazený podle čísla na začátku názvu PDF a značky v názvu. Ve vzorku 50 listů to sedí u Drogerie, firma potvrdí, že pravidlo platí.</KonceptPoznamka>
+          </div>
+        )}
+
+        <div class="detail__dotaz">
+          <h2 class="h3">Dotaz k položce</h2>
+          {odbyt ? (
+            <p>Odbyt {odbyt.stredisko.toLowerCase()}: {odbyt.jmeno}, <a class="tel" href={tel(odbyt.telefon)}>{odbyt.telefon}</a>{odbyt.email && <>, <a href={`mailto:${odbyt.email}?subject=${encodeURIComponent(`Dotaz k položce ${p.id}`)}`}>{odbyt.email}</a></>}</p>
+          ) : (
+            <p>Centrála: <a class="tel" href={tel(FIRMA.telefon)}>{FIRMA.telefon}</a></p>
+          )}
+          <p class="tlumene maly">Číslo položky pro objednávku telefonem: {p.id}</p>
+        </div>
+      </div>
+    </article>
+
+    {dalsi.length > 0 && (
+      <section class="sekce sekce--uzka detail-dalsi" aria-labelledby="dalsi-nadpis">
+        <h2 id="dalsi-nadpis">Další položky „{slovo}“ <span class="tlumene" style="font-weight:400;font-size:0.7em">({vSkupine} v kategorii)</span></h2>
+        <ul class="dalsi-polozky">
+          {dalsi.map((x) => (
+            <li>
+              <a href={produktUrl(x)}>{x.nazev}</a>
+              <span class="dalsi-polozky__meta">č. {x.id}{x.stitek && <> · {STITKY[x.stitek].nazev}</>}</span>
+              <span class="dalsi-polozky__cena cisla">{formatCena(x.akcni ?? x.cena)} <span class="tlumene">/ {x.mj}</span></span>
+            </li>
+          ))}
+        </ul>
+        {vSkupine > 7 && <p><a href={`/cs/e-shop/vysledky-vyhledavani?q=${encodeURIComponent(slovo)}&rozsah=${p.kat}`}>Všechny položky „{slovo}“ v kategorii {kat.nazev}</a></p>}
+      </section>
+    )}
+  </div>
+</Zaklad>

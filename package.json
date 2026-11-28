@@ -1,0 +1,28 @@
+{
+  "name": "zempo-redesign-ukazka",
+  "version": "0.1.0",
+  "description": "Koncept redesignu zempo.cz (neveřejná ukázka)",
+  "scripts": {
+    "data": "python3 -I scripts/xls_to_json.py && node scripts/ikony.mjs",
+    "check:data": "node scripts/check-data.mjs",
+    "dev": "astro dev",
+    "build": "node scripts/ikony.mjs && astro build",
+    "serve": "node server.mjs",
+    "check:pages": "node scripts/check-pages.mjs",
+    "screenshots": "node scripts/screenshots.mjs && python3 -I scripts/pred_po.py",
+    "check:eshop": "node scripts/check-eshop.mjs",
+    "check:a11y": "node scripts/check-a11y.mjs"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.0",
+    "@fontsource/barlow-semi-condensed": "^5.3.0",
+    "astro": "^7.4.13",
+    "lucide-static": "^1.82.0"
+  },
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "axe-core": "^4.10.3"
+  }
+}

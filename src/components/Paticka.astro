@@ -1,0 +1,48 @@
+---
+import meta from '../data/katalog-meta.json';
+import { FIRMA, POBOCKY, tel } from '../data/firma.js';
+import { KONCEPT_TEXT } from '../lib/config.js';
+const export_ = new Date(meta.export);
+const datum = new Intl.DateTimeFormat('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'Europe/Prague' }).format(export_);
+---
+<footer class="paticka">
+  <div class="wrap paticka__mrizka">
+    <div class="paticka__firma">
+      <strong>{FIRMA.nazev}</strong>
+      <p>{FIRMA.sidlo}<br />IČO {FIRMA.ico}</p>
+      <p>Zapsáno: {FIRMA.rejstrik}</p>
+      <p>Velkoobchod jen pro podnikatele. Ceny jsou bez DPH.</p>
+    </div>
+    <div>
+      <h2>Centrála a pobočky</h2>
+      <ul>
+        {POBOCKY.map((p) => <li>{p.nazev}: <a class="tel" href={tel(p.telefony[0])}>{p.telefony[0]}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2>Nákup</h2>
+      <ul>
+        <li><a href="/cs/e-shop">E-shop</a></li>
+        <li><a href="/cs/e-shop/jak-objednat">Jak nakoupit</a></li>
+        <li><a href="/cs/registrace">Registrace</a></li>
+        <li><a href="/cs/letak">Akční letáky</a></li>
+        <li><a href="/cs/ceniky">Ceníky ke stažení</a></li>
+        <li><a href="/cs/pronajem">Pronájem skladů</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Dokumenty</h2>
+      <ul>
+        <li><a href="/cs/obchodni-podminky">Obchodní podmínky</a></li>
+        <li><a href="/cs/ochrana-osobnich-udaju">Ochrana osobních údajů</a></li>
+        <li><a href="/cs/bezpecnostni-listy">Bezpečnostní listy</a></li>
+        <li><a href="/cs/zpravy">Zprávy</a></li>
+        <li><a href="/cs/mapa-stranek">Mapa stránek</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap paticka__spodek">
+    <span>{KONCEPT_TEXT} Ceny a položky z veřejných ceníků k {datum}.</span>
+    <a href="/koncept">O konceptu</a>
+  </div>
+</footer>

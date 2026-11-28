@@ -1,0 +1,19 @@
+---
+import { ROZSAHY } from '../lib/config.js';
+import Ikona from './Ikona.astro';
+const { id = 'hledani', velke = false, q = '', rozsah = 'cely-sortiment' } = Astro.props;
+---
+<form class="hledani" role="search" action="/cs/e-shop/vysledky-vyhledavani" method="get" data-hledani>
+  <div class="hledani__pole" style={velke ? 'min-height:56px' : undefined}>
+    <label class="sr-only" for={`${id}-rozsah`}>Kde hledat</label>
+    <select id={`${id}-rozsah`} name="rozsah">
+      {ROZSAHY.map((r) => <option value={r.value} selected={r.value === rozsah}>{r.label}</option>)}
+    </select>
+    <label class="sr-only" for={`${id}-q`}>Hledat zboží nebo číslo položky</label>
+    <input id={`${id}-q`} type="search" name="q" value={q} placeholder="Hledat zboží nebo číslo položky" autocomplete="off" spellcheck="false"
+      role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls={`${id}-naseptavac`} enterkeyhint="search" />
+    <button class="hledani__tlacitko" type="submit"><Ikona n="search" /><span>Hledat</span></button>
+  </div>
+  <ul class="naseptavac" id={`${id}-naseptavac`} role="listbox" aria-label="Návrhy" hidden></ul>
+  <p class="sr-only" aria-live="polite" data-hledani-stav></p>
+</form>

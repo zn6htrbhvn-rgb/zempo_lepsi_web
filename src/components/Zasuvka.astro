@@ -1,0 +1,36 @@
+---
+import meta from '../data/katalog-meta.json';
+import { VSECHNY_KATEGORIE } from '../lib/config.js';
+import { formatCislo } from '../lib/format.js';
+import { FIRMA, tel } from '../data/firma.js';
+import Ikona from './Ikona.astro';
+const { aktivni } = Astro.props;
+const pocet = Object.fromEntries(meta.kategorie.map((k) => [k.slug, k.pocet]));
+const cur = (k) => (aktivni === k ? 'page' : undefined);
+---
+<dialog class="zasuvka" id="zasuvka" aria-label="Menu">
+  <div class="zasuvka__hlava">
+    <strong>Menu</strong>
+    <button type="button" class="zasuvka__zavrit" data-zavrit-menu><Ikona n="x" /><span class="sr-only">Zavřít menu</span></button>
+  </div>
+  <nav aria-label="Hlavní menu (mobil)">
+    <ul>
+      <li><a href="/cs/e-shop" aria-current={cur('eshop')}>E-shop <Ikona n="chevron-right" /></a>
+        <ul class="zasuvka__pod">
+          {VSECHNY_KATEGORIE.map((k) => <li><a href={`/cs/e-shop/${k.slug}`}><span>{k.nazev}</span><span class="pocet">{formatCislo(pocet[k.slug])}</span></a></li>)}
+          <li><a href="/cs/e-shop/jak-objednat">Jak nakoupit</a></li>
+        </ul>
+      </li>
+      <li><a href="/cs/letak" aria-current={cur('letak')}>Akční leták</a></li>
+      <li><a href="/cs/ceniky" aria-current={cur('ceniky')}>Ceníky</a></li>
+      <li><a href="/cs/pobocky" aria-current={cur('pobocky')}>Pobočky</a></li>
+      <li><a href="/cs/kontakty" aria-current={cur('kontakty')}>Kontakty</a></li>
+      <li><a href="/cs/o-spolecnosti" aria-current={cur('o-spolecnosti')}>O společnosti</a></li>
+      <li class="zasuvka__pronajem"><a href="/cs/pronajem" aria-current={cur('pronajem')}>Pronájem skladů</a></li>
+    </ul>
+  </nav>
+  <div class="zasuvka__pata">
+    <p>Centrála <a href={tel(FIRMA.telefon)}>{FIRMA.telefon}</a></p>
+    <p><a class="jen-neprihlaseni" href="/cs/prihlaseni">Přihlásit</a><a class="jen-prihlaseni" href="/cs/prihlaseni">Můj účet</a> · <a href="/cs/registrace">Registrace</a></p>
+  </div>
+</dialog>

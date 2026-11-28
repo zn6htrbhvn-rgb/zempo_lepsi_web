@@ -1,0 +1,82 @@
+{
+ "vygenerovano": "2026-11-27T16:52:49.673242+00:00",
+ "rezimCeny": "obch",
+ "export": "2026-11-27T00:19:37+01:00",
+ "kategorie": [
+  {
+   "slug": "hutni-materialy",
+   "nazev": "Hutní materiály",
+   "odbyt": "502",
+   "soubor": "BECV502.XLS",
+   "pocet": 534,
+   "vCeniku": 534,
+   "velikost": 84787,
+   "zmena": "2026-11-27T00:19:36+01:00"
+  },
+  {
+   "slug": "hutni-druhovyrobky",
+   "nazev": "Hutní druhovýrobky",
+   "odbyt": "504",
+   "soubor": "BECV504.XLS",
+   "pocet": 2411,
+   "vCeniku": 2411,
+   "velikost": 387555,
+   "zmena": "2026-11-27T00:19:36+01:00"
+  },
+  {
+   "slug": "zelezarstvi",
+   "nazev": "Železářství",
+   "odbyt": "500",
+   "soubor": "BECV500.XLS",
+   "pocet": 4677,
+   "vCeniku": 4677,
+   "velikost": 745641,
+   "zmena": "2026-11-27T00:19:36+01:00"
+  },
+  {
+   "slug": "drogerie",
+   "nazev": "Drogerie",
+   "odbyt": "501",
+   "soubor": "BECV501.XLS",
+   "pocet": 1578,
+   "vCeniku": 2457,
+   "velikost": 393698,
+   "zmena": "2026-11-27T00:19:36+01:00"
+  },
+  {
+   "slug": "elektro",
+   "nazev": "Elektro",
+   "odbyt": "503",
+   "soubor": "BECV503.XLS",
+   "pocet": 1219,
+   "vCeniku": 1219,
+   "velikost": 196376,
+   "zmena": "2026-11-27T00:19:36+01:00"
+  },
+  {
+   "slug": "cely-sortiment",
+   "nazev": "Celý sortiment",
+   "odbyt": null,
+   "soubor": "BECVARY.XLS",
+   "pocet": 10419,
+   "vCeniku": 11298,
+   "velikost": 1807101,
+   "zmena": "2026-11-27T00:19:37+01:00"
+  }
+ ],
+ "celkem": 10419,
+ "celkemVCeniku": 11298,
+ "skryteNaWebu": {
+  "pocet": 879,
+  "predpony": [
+   "V-",
+   "D-"
+  ]
+ },
+ "stitky": {
+  "super": 6,
+  "akce": 0,
+  "sale": 92,
+  "new": 0
+ }
+}

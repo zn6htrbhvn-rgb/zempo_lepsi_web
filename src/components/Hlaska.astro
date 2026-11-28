@@ -1,0 +1,9 @@
+---
+import Ikona from './Ikona.astro';
+const { typ = 'info', nadpis } = Astro.props;
+const ikony = { uspech: 'circle-check', info: 'info', chyba: 'circle-alert' };
+---
+<div class={`hlaska hlaska--${typ}`} role={typ === 'chyba' ? 'alert' : 'status'}>
+  <Ikona n={ikony[typ]} />
+  <div>{nadpis && <strong>{nadpis}</strong>}<slot /></div>
+</div>

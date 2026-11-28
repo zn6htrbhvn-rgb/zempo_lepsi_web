@@ -1,0 +1,7 @@
+---
+const { nadpis = 'Poznámka konceptu' } = Astro.props;
+---
+<div class="koncept-poznamka" role="note">
+  <span class="koncept-poznamka__nadpis">{nadpis}</span>
+  <slot />
+</div>

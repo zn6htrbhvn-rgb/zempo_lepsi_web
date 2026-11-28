@@ -1,0 +1,63 @@
+---
+// O konceptu: co ukázka je, pravidla, zdroje dat, co je odvozené a otázky pro firmu.
+import Zaklad from '../../layouts/Zaklad.astro';
+import Drobecky from '../../components/Drobecky.astro';
+import meta from '../../data/katalog-meta.json';
+import { formatCislo } from '../../lib/format.js';
+const exportCas = new Intl.DateTimeFormat('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Prague' }).format(new Date(meta.export));
+---
+<Zaklad title="O konceptu" description="Co je tento koncept redesignu zempo.cz, odkud jsou data a co musí potvrdit firma.">
+  <Drobecky polozky={[{ text: 'Úvod', href: '/' }, { text: 'O konceptu' }]} />
+  <div class="wrap">
+    <header class="stranka-hlavicka">
+      <h1>O konceptu</h1>
+      <p class="perex">Neveřejná funkční ukázka nového webu ZEMPOMARKET a.s. Bečváry. Není to oficiální web firmy a nic se z ní neodesílá.</p>
+    </header>
+    <div class="obsah">
+      <h2>Pravidla ukázky</h2>
+      <ul>
+        <li>Na každé stránce je pruh „Koncept redesignu, není oficiální web ZEMPOMARKET a.s.“</li>
+        <li>Stránky mají značku <code>noindex</code>, vyhledávače je nemají zobrazovat. Ukázka neběží na veřejné adrese.</li>
+        <li>Přihlášení, košík, objednávka, registrace a poptávka pronájmu jsou jen obrazovky. Data zůstávají v tomto prohlížeči.</li>
+        <li>Texty a údaje jsou z dnešního webu a z veřejných ceníků. Co na webu chybí, je označené <em class="doplni-firma">doplní firma</em>.</li>
+        <li>Vzhled (barvy, písmo, rozměry) je v jednom souboru tokenů a dá se vyměnit, aniž by se měnila data a logika. Všechny prvky jsou na stránce <a href="/koncept/komponenty">Komponenty</a>.</li>
+      </ul>
+
+      <h2 id="voucher">Možná kolize: dotovaný návrh B2B e-shopu</h2>
+      <p>Na stránce <a href="/cs/o-spolecnosti">O společnosti</a> firma uvádí, že z Kreativního voucheru vznikl grafický návrh pro B2B e-shop. Ten jsme neviděli a nevíme, jestli a jak se má použít. Tento koncept ho nenahrazuje: drží barvy dnešního webu a vzhled má v tokenech, takže ho jde přizpůsobit dotovanému návrhu. Je to otázka na první schůzku, ne hotová věc.</p>
+
+      <h2>Odkud jsou data</h2>
+      <ul>
+        <li>Zboží a ceny: veřejné ceníky XLS z adresy <code>/docs/ceniky/</code>, export ze dne {exportCas}. {formatCislo(meta.celkem)} položek v e-shopu, {formatCislo(meta.celkemVCeniku)} řádků v ceníku.</li>
+        <li>Štítky Super cena a Výprodej: jedna stránka dnešního e-shopu (98 položek).</li>
+        <li>Texty stránek: přepis screenshotů mapy webu ze dne 27. 11. 2026. Před ostrým nasazením převezmeme texty přímo z webu.</li>
+        <li>Fotky produktů načítá až prohlížeč z dnešního webu. Kde fotka chybí, je ikona kategorie.</li>
+        <li>PDF letáků a bezpečnostních listů zůstávají na dnešním webu, odkazy vedou tam.</li>
+      </ul>
+
+      <h2>Co je odvozené a musí potvrdit firma</h2>
+      <ul>
+        <li><strong>Cena:</strong> ukázka zobrazuje sloupec OBCH_CENA (bez DPH). Sedí s cenami Super ceny na webu. U Výprodeje web ukazuje PROD_CENA × 1,21 (u 92 z 92 položek), tedy jinou cenu. Která je ta správná veřejná?</li>
+        <li><strong>Skryté položky:</strong> e-shop ukazuje v Drogerii 1 578 položek, ceník má 2 457. Rozdíl je přesně 856 názvů začínajících „V-“ a 23 „D-“. Po jejich vynechání sedí všechny počty kategorií i celkových 10 419.</li>
+        <li><strong>Značky v názvech:</strong> „Sl.“, „/“, „*“, „-“, „@“ a „!!!!“ ukázka z názvu vynechává, původní název je vždy vidět. „Sl.“ se kryje se štítkem Výprodej, význam ostatních neznáme.</li>
+        <li><strong>Bezpečnostní listy:</strong> číslo na začátku názvu PDF většinou odpovídá číslu položky, ale ne vždy (2895 a 3206 patří v ceníku jinému zboží). Detail proto ukazuje list jen když sedí i značka.</li>
+        <li><strong>Sloupce ceníku</strong> (např. SKLADEM) a <strong>termín nového letáku</strong> („druhý týden v měsíci“) jsou odvozené.</li>
+      </ul>
+
+      <h2>Otázky na první schůzku</h2>
+      <ol>
+        <li>Máte z Kreativního voucheru návrh B2B e-shopu? Kdo ho dělal a smíme ho vidět a použít?</li>
+        <li>Kdo spravuje web a server, jakou máte smlouvu s agenturou Vallco a kdo vlastní kód?</li>
+        <li>Jaký ERP používáte a jak se dnes objednávka z e-shopu dostane do ERP?</li>
+        <li>Mají zákazníci individuální ceny nebo slevy? Která cena z exportu je veřejná?</li>
+        <li>Co znamenají značky „Sl.“, „@“ a „!!!!“ v názvech zboží a proč e-shop skrývá položky „V-“ a „D-“?</li>
+        <li>Má být vidět skladová dostupnost, a pro kterou pobočku?</li>
+        <li>Které z přihlašovacích polí (číslo, kód) je tajné?</li>
+        <li>Můžeme zveřejnit týdenní rozvozní plán po regionech?</li>
+        <li>Dodáte otevírací doby poboček, nové fotky a vektorové logo?</li>
+        <li>Opravíte kontakty podle seznamu na stránce <a href="/cs/kontakty">Kontakty</a>?</li>
+        <li>Chcete měřit návštěvnost webu?</li>
+      </ol>
+    </div>
+  </div>
+</Zaklad>

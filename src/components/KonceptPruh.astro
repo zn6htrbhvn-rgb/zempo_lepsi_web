@@ -1,0 +1,11 @@
+---
+import { KONCEPT_TEXT } from '../lib/config.js';
+import Ikona from './Ikona.astro';
+---
+<section class="koncept-pruh" aria-label="Upozornění: koncept">
+  <div class="wrap">
+    <Ikona n="info" />
+    <span>{KONCEPT_TEXT}</span>
+    <a href="/koncept">Co je tento koncept?</a>
+  </div>
+</section>

@@ -1,0 +1,46 @@
+---
+// Kontakty: najít správného člověka do 10 vteřin. Údaje přesně podle dnešního webu, chybné e-maily se neopravují, jen označí.
+import Zaklad from '../../layouts/Zaklad.astro';
+import Drobecky from '../../components/Drobecky.astro';
+import Ikona from '../../components/Ikona.astro';
+import KontaktyTabulka from '../../components/KontaktyTabulka.astro';
+import KonceptPoznamka from '../../components/KonceptPoznamka.astro';
+import { FIRMA, KONTAKTY, POBOCKY, mapyUrl, tel } from '../../data/firma.js';
+const centrala = POBOCKY.find((p) => p.typ === 'centrála');
+const sekretariat = KONTAKTY[0].lide.find((c) => c.role === 'Sekretariát');
+const kOvereni = KONTAKTY.flatMap((s) => s.lide.filter((c) => c.overit).map((c) => ({ ...c, stredisko: s.stredisko })));
+const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+<Zaklad title="Kontakty" description="Kontakty ZEMPOMARKET a.s. Bečváry: centrála, odbyt podle sortimentu, prodejna a doprava." aktivni="kontakty">
+  <Drobecky polozky={[{ text: 'Úvod', href: '/' }, { text: 'Kontakty' }]} />
+  <div class="wrap">
+    <header class="stranka-hlavicka">
+      <h1>Kontakty</h1>
+      <p class="perex">Odbyt podle sortimentu. Telefony i e-maily jsou klikací.</p>
+    </header>
+
+    <section class="centrala karta" aria-labelledby="k-centrala">
+      <h2 id="k-centrala" class="h3">Centrála Bečváry</h2>
+      <div class="centrala__mrizka">
+        <p><strong>{FIRMA.nazev}</strong><br />{FIRMA.sidlo}<br /><a href={mapyUrl(centrala.adresa)} target="_blank" rel="noopener"><Ikona n="navigation" />Navigovat (Mapy.cz)<span class="sr-only"> – otevře se v novém okně</span></a></p>
+        <p>Ústředna: <a class="tel" href={tel(FIRMA.telefon)}>{FIRMA.telefon}</a><br />Fax: <span class="cisla">{centrala.fax}</span><br />Sekretariát: <a class="tel" href={tel(sekretariat.telefony[0])}>{sekretariat.telefony[0]}</a>, <a href={`mailto:${sekretariat.email}`}>{sekretariat.email}</a></p>
+        <p>IČO {FIRMA.ico}<br />{FIRMA.rejstrik}<br />Stížnosti a připomínky: <a href={`mailto:${FIRMA.email}`}>{FIRMA.email}</a></p>
+      </div>
+    </section>
+
+    <nav class="kontakty-rozcestnik" aria-label="Střediska">
+      <ul>{KONTAKTY.map((s) => <li><a href={`#${slug(s.stredisko)}`}>{s.stredisko}</a></li>)}</ul>
+    </nav>
+
+    {KONTAKTY.map((s) => <KontaktyTabulka id={slug(s.stredisko)} stredisko={s.stredisko} lide={s.lide} />)}
+
+    <p>Regionální střediska mají vlastní kontakty na stránce <a href="/cs/pobocky">Pobočky</a>.</p>
+
+    <KonceptPoznamka nadpis="K ověření pro firmu">
+      U {kOvereni.length} kontaktů dnešní web uvádí e-mail, který zjevně nesedí. Neopravovali jsme ho odhadem:
+      <ul class="maly" style="margin:8px 0 0">
+        {kOvereni.map((c) => <li>{c.stredisko}, {c.role.toLowerCase()} {c.jmeno}: {c.email} ({c.overit})</li>)}
+      </ul>
+    </KonceptPoznamka>
+  </div>
+</Zaklad>

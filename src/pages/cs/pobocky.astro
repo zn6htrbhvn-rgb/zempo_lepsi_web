@@ -1,0 +1,26 @@
+---
+// Pobočky: 4 karty s navigací, klikacími telefony, vedoucím a sortimentem. Otevírací doba a fotky chybí, doplní firma.
+import Zaklad from '../../layouts/Zaklad.astro';
+import Drobecky from '../../components/Drobecky.astro';
+import PobockaKarta from '../../components/PobockaKarta.astro';
+import KonceptPoznamka from '../../components/KonceptPoznamka.astro';
+import { POBOCKY, KONTAKTY, tel } from '../../data/firma.js';
+const prodejna = KONTAKTY.find((k) => k.stredisko === 'Maloprodejna Bečváry');
+---
+<Zaklad title="Pobočky" description="Pobočky ZEMPOMARKET: centrála Bečváry a regionální střediska Holice v Čechách, Hrušovany u Brna a Velká Bystřice u Olomouce." aktivni="pobocky">
+  <Drobecky polozky={[{ text: 'Úvod', href: '/' }, { text: 'Pobočky' }]} />
+  <div class="wrap">
+    <header class="stranka-hlavicka">
+      <h1>Pobočky</h1>
+      <p class="perex">Centrála v Bečvárech a tři regionální střediska. Ve všech čtyřech skladech je možný osobní odběr.</p>
+    </header>
+    <div class="mrizka mrizka--2">
+      {POBOCKY.map((p) => <PobockaKarta p={p} nadpisUroven={2} />)}
+    </div>
+    <section class="sekce sekce--uzka" aria-labelledby="prodejna">
+      <h2 id="prodejna" class="h3">{prodejna.stredisko}</h2>
+      <p>Maloobchodní prodejna je v obci Bečváry mimo areál velkoobchodních skladů. Vedoucí {prodejna.lide[0].jmeno}, <a class="tel" href={tel(prodejna.lide[0].telefony[0])}>{prodejna.lide[0].telefony[0]}</a>, prodejna <a class="tel" href={tel(prodejna.lide[1].telefony[0])}>{prodejna.lide[1].telefony[0]}</a>, <a href={`mailto:${prodejna.lide[0].email}`}>{prodejna.lide[0].email}</a>. Adresa prodejny: <em class="doplni-firma">doplní firma</em></p>
+    </section>
+    <KonceptPoznamka>Otevírací dobu, adresu maloobchodní prodejny a fotky poboček dnešní web neuvádí, dodá je firma. Sortiment poboček je podle dnešní stránky Pobočky: Velká Bystřice bez hutního materiálu, Holice navíc náhradní díly technologií TMS Pardubice.</KonceptPoznamka>
+  </div>
+</Zaklad>

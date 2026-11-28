@@ -1,0 +1,36 @@
+---
+// Akční letáky: aktuální jen když platí (jinak „Nový leták chystáme“), archiv 13 měsíců jako mřížka s daty platnosti.
+import Zaklad from '../../layouts/Zaklad.astro';
+import Drobecky from '../../components/Drobecky.astro';
+import LetakPas from '../../components/LetakPas.astro';
+import Ikona from '../../components/Ikona.astro';
+import KonceptPoznamka from '../../components/KonceptPoznamka.astro';
+import { LETAKY } from '../../data/obsah.js';
+import { ZEMPO } from '../../lib/config.js';
+import { formatDatum } from '../../lib/format.js';
+---
+<Zaklad title="Akční leták" description="Akční letáky ZEMPOMARKET: aktuální leták a archiv za posledních 13 měsíců." aktivni="letak">
+  <Drobecky polozky={[{ text: 'Úvod', href: '/' }, { text: 'Akční leták' }]} />
+  <div class="wrap">
+    <header class="stranka-hlavicka">
+      <h1>Akční leták</h1>
+      <p class="perex">Mimořádně zvýhodněné ceny u vybraných výrobků. Každý leták má vyznačenou platnost.</p>
+    </header>
+  </div>
+  <LetakPas />
+  <div class="wrap">
+    <section class="sekce" aria-labelledby="archiv">
+      <h2 id="archiv">Archiv letáků</h2>
+      <ul class="archiv-letaku">
+        {LETAKY.map((l) => (
+          <li><a href={ZEMPO + l.pdf} rel="noopener">
+            <strong>{l.mesic}</strong>
+            <span>{formatDatum(l.od)} – {formatDatum(l.do)}</span>
+            <span class="pdf"><Ikona n="file-text" />PDF</span>
+          </a></li>
+        ))}
+      </ul>
+      <KonceptPoznamka>PDF letáků zůstávají na dnešním webu, odkazy vedou tam. Termín „druhý týden v měsíci“ je odvozený z archivu (letáky začínají 8. až 14. den měsíce).</KonceptPoznamka>
+    </section>
+  </div>
+</Zaklad>

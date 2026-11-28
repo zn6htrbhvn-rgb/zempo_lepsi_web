@@ -1,0 +1,169 @@
+---
+// Košík (stejná adresa jako dnes, nový vzhled). Funkce podle stylů dnešního webu: množství, mezisoučet, odebrání,
+// fakturační nebo jiná dodací adresa, poznámka, odeslání, export. V ukázce žije jen v prohlížeči a nic neodesílá.
+import Zaklad from '../../layouts/Zaklad.astro';
+import Drobecky from '../../components/Drobecky.astro';
+import Ikona from '../../components/Ikona.astro';
+import KonceptPoznamka from '../../components/KonceptPoznamka.astro';
+import { POBOCKY } from '../../data/firma.js';
+---
+<Zaklad title="Košík" description="Košík velkoobchodního e-shopu ZEMPOMARKET.">
+  <Drobecky polozky={[{ text: 'E-shop', href: '/cs/e-shop' }, { text: 'Košík' }]} />
+  <div class="wrap kosik" data-kosik-stranka>
+    <header class="stranka-hlavicka" style="padding-top:var(--s4)">
+      <h1>Košík</h1>
+    </header>
+
+    <div class="vyzva-prihlaseni jen-neprihlaseni" style="max-width:760px">
+      <p><strong>Košík je pro přihlášené zákazníky.</strong> Ceny vidí všichni, nakupovat mohou registrovaní podnikatelé.</p>
+      <div class="vyzva-prihlaseni__tlacitka"><a class="tlacitko tlacitko--mala" href="/cs/prihlaseni?zpet=/cs/kosik">Přihlásit</a><a class="tlacitko tlacitko--obrys tlacitko--mala" href="/cs/registrace">Registrace</a></div>
+    </div>
+
+    <div class="jen-prihlaseni">
+      <div data-kosik-prazdny hidden class="vypis-prazdno" style="max-width:760px">
+        <h2 class="h3">Košík je prázdný</h2>
+        <p>Zboží přidáte ve výpisu nebo na detailu položky tlačítkem s košíkem.</p>
+        <p><a class="tlacitko" href="/cs/e-shop">Do e-shopu</a></p>
+      </div>
+      <p data-kosik-nacitani class="tlumene">Načítám košík…</p>
+
+      <div data-kosik-obsah hidden>
+        <div class="kosik-tabulka-obal">
+          <table class="kosik-tabulka">
+            <caption class="sr-only">Položky v košíku</caption>
+            <thead><tr><th scope="col">Položka</th><th scope="col" class="cislo">Cena / MJ</th><th scope="col">Množství</th><th scope="col" class="cislo">Mezisoučet</th><th scope="col"><span class="sr-only">Odebrat</span></th></tr></thead>
+            <tbody data-kosik-telo></tbody>
+            <tfoot><tr><th scope="row" colspan="3">Celkem bez DPH</th><td class="cislo" data-kosik-celkem></td><td></td></tr></tfoot>
+          </table>
+        </div>
+        <p class="tlacitka-radek kosik-akce">
+          <button type="button" class="tlacitko tlacitko--obrys tlacitko--mala" data-kosik-export><Ikona n="download" />Stáhnout jako CSV</button>
+          <button type="button" class="tlacitko tlacitko--obrys tlacitko--mala" data-kosik-vyprazdnit><Ikona n="x" />Vyprázdnit košík</button>
+        </p>
+
+        <form class="formular karta-formular objednavka" data-objednavka novalidate>
+          <h2 class="h3" style="margin:0">Dokončení objednávky</h2>
+          <fieldset class="pole">
+            <legend>Dodání</legend>
+            <div class="volby" style="flex-direction:column;gap:0">
+              <label class="volba"><input type="radio" name="dodani" value="rozvoz" checked /> Rozvoz podle týdenního rozvozního plánu</label>
+              {POBOCKY.map((p) => <label class="volba"><input type="radio" name="dodani" value={`odber-${p.id}`} /> Osobní odběr: {p.nazev}</label>)}
+            </div>
+          </fieldset>
+          <fieldset class="pole">
+            <legend>Adresa</legend>
+            <div class="volby">
+              <label class="volba"><input type="radio" name="adresa" value="fakturacni" checked /> Fakturační adresa z registrace</label>
+              <label class="volba"><input type="radio" name="adresa" value="jina" /> Jiná dodací adresa</label>
+            </div>
+          </fieldset>
+          <div class="formular formular--2" data-jina-adresa hidden>
+            <div class="pole cela"><label for="o-nazev">Firma nebo jméno</label><input id="o-nazev" name="nazev" type="text" autocomplete="organization" /></div>
+            <div class="pole cela"><label for="o-ulice">Ulice a číslo</label><input id="o-ulice" name="ulice" type="text" autocomplete="address-line1" /></div>
+            <div class="pole"><label for="o-psc">PSČ</label><input id="o-psc" name="psc" type="text" inputmode="numeric" autocomplete="postal-code" /></div>
+            <div class="pole"><label for="o-obec">Obec</label><input id="o-obec" name="obec" type="text" autocomplete="address-level2" /></div>
+          </div>
+          <div class="pole"><label for="o-poznamka">Poznámka k objednávce <span class="povinne">(nepovinné)</span></label><textarea id="o-poznamka" name="poznamka" rows="3"></textarea></div>
+          <p class="maly tlumene" style="margin:0">Odesláním souhlasíte s <a href="/cs/obchodni-podminky">obchodními podmínkami</a>. Objednávka je závazná, jakmile ji potvrdíme.</p>
+          <div><button class="tlacitko" type="submit">Odeslat objednávku</button></div>
+          <div data-objednavka-hotovo hidden tabindex="-1">
+            <div class="hlaska hlaska--info" role="status"><Ikona n="info" /><div><strong>Ukázka: objednávka se neodeslala</strong><p>V ostré verzi půjde do ERP nebo e-mailem na odbyt. Košík zůstává, jak byl.</p></div></div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <KonceptPoznamka>Košík je postavený podle stylů a skriptů dnešního webu (množství, mezisoučet, odebrání, adresa, poznámka, export). Bez testovacího účtu je neumíme vyzkoušet naživo, firma potvrdí kroky.</KonceptPoznamka>
+  </div>
+</Zaklad>
+
+<script>
+  import { obsah, nastav, vyprazdni } from '../../scripts/kosik.js';
+  import { nactiKatalog } from '../../scripts/katalog.js';
+  import { escapeHtml, formatCena, produktUrl } from '../../lib/format.js';
+  import { ikona, stitekHtml } from '../../lib/render.js';
+
+  const koren = document.querySelector('[data-kosik-stranka]');
+  const telo = koren.querySelector('[data-kosik-telo]');
+  const celkemEl = koren.querySelector('[data-kosik-celkem]');
+  const prazdny = koren.querySelector('[data-kosik-prazdny]');
+  const obsahEl = koren.querySelector('[data-kosik-obsah]');
+  const nacitani = koren.querySelector('[data-kosik-nacitani]');
+  let katalog;
+
+  const cena = (p) => p.akcni ?? p.cena;
+  const zaokrouhli = (v) => Math.round(v * 100) / 100;
+
+  function radky() {
+    const k = obsah();
+    return Object.entries(k).map(([id, m]) => ({ p: katalog.podleId.get(Number(id)), m })).filter((r) => r.p);
+  }
+
+  function vykresli() {
+    const r = radky();
+    nacitani.hidden = true;
+    prazdny.hidden = r.length > 0;
+    obsahEl.hidden = r.length === 0;
+    telo.innerHTML = r.map(({ p, m }) => {
+      const desetinne = ['kg', 'm', 'bm', 'm²'].includes(p.mj);
+      return `<tr data-id="${p.id}">
+<td class="kosik-polozka"><a href="${produktUrl(p)}">${escapeHtml(p.nazev)}</a><span class="kosik-meta">č. ${p.id} ${stitekHtml(p.stitek)}</span></td>
+<td class="cislo" data-label="Cena / MJ">${formatCena(cena(p))}<span class="tlumene"> / ${escapeHtml(p.mj)}</span></td>
+<td data-label="Množství"><div class="do-kosiku" style="justify-content:flex-start"><div class="mnozstvi"><button type="button" data-kosik-krok="-1" aria-label="Ubrat">${ikona('minus')}</button><input type="number" value="${m}" min="0" step="${desetinne ? 'any' : '1'}" inputmode="${desetinne ? 'decimal' : 'numeric'}" aria-label="Množství v ${escapeHtml(p.mj)}: ${escapeHtml(p.nazev)}"><button type="button" data-kosik-krok="1" aria-label="Přidat">${ikona('plus')}</button></div><span class="mnozstvi__mj">${escapeHtml(p.mj)}</span></div></td>
+<td class="cislo kosik-mezisoucet" data-label="Mezisoučet">${formatCena(zaokrouhli(cena(p) * m))}</td>
+<td><button type="button" class="tlacitko-odebrat" data-kosik-odebrat aria-label="Odebrat: ${escapeHtml(p.nazev)}">${ikona('x')}</button></td>
+</tr>`;
+    }).join('');
+    celkemEl.textContent = formatCena(zaokrouhli(r.reduce((s, x) => s + cena(x.p) * x.m, 0)));
+  }
+
+  koren.addEventListener('click', (e) => {
+    const tr = e.target.closest('tr[data-id]');
+    if (!tr) return;
+    const id = tr.dataset.id;
+    if (e.target.closest('[data-kosik-odebrat]')) { nastav(id, 0); vykresli(); koren.querySelector('h1').focus?.(); return; }
+    const krok = e.target.closest('[data-kosik-krok]');
+    if (krok) {
+      const input = tr.querySelector('input');
+      const desetinne = input.step === 'any';
+      const v = (Number(input.value) || 0) + Number(krok.dataset.kosikKrok);
+      const nova = desetinne ? Math.round(v * 10) / 10 : Math.round(v);
+      if (nova <= 0) return;
+      nastav(id, nova);
+      vykresli();
+      koren.querySelector(`tr[data-id="${id}"] [data-kosik-krok="${krok.dataset.kosikKrok}"]`)?.focus();
+    }
+  });
+  koren.addEventListener('change', (e) => {
+    const tr = e.target.closest('tr[data-id]');
+    if (!tr || e.target.tagName !== 'INPUT') return;
+    const v = Number(String(e.target.value).replace(',', '.'));
+    nastav(tr.dataset.id, v > 0 ? v : 0);
+    vykresli();
+  });
+  koren.querySelector('[data-kosik-vyprazdnit]').addEventListener('click', () => { vyprazdni(); vykresli(); });
+  koren.querySelector('[data-kosik-export]').addEventListener('click', () => {
+    const r = radky();
+    const csv = [['cislo', 'nazev', 'mnozstvi', 'mj', 'cena_bez_dph', 'mezisoucet_bez_dph'],
+      ...r.map(({ p, m }) => [p.id, p.nazev, m, p.mj, cena(p).toFixed(2), zaokrouhli(cena(p) * m).toFixed(2)])]
+      .map((radek) => radek.map((h) => `"${String(h).replace(/"/g, '""')}"`).join(';')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = `kosik-zempomarket-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.append(a); a.click(); a.remove();
+  });
+
+  const form = koren.querySelector('[data-objednavka]');
+  form.addEventListener('change', (e) => {
+    if (e.target.name === 'adresa') form.querySelector('[data-jina-adresa]').hidden = e.target.value !== 'jina';
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const h = form.querySelector('[data-objednavka-hotovo]');
+    h.hidden = false; h.focus();
+  });
+
+  document.addEventListener('kosik:zmena', () => { if (katalog) vykresli(); });
+  window.addEventListener('storage', (e) => { if (e.key === 'zp-kosik' && katalog) vykresli(); });
+
+  nactiKatalog().then((k) => { katalog = k; vykresli(); }).catch(() => { nacitani.textContent = 'Katalog se nepodařilo načíst. Zkuste obnovit stránku.'; });
+</script>

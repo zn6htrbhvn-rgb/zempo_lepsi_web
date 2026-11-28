@@ -1,0 +1,210 @@
+---
+// Fáze 1: všechny komponenty z plánu na jedné stránce. Kontrola na 360, 768 a 1 280 px.
+import Zaklad from '../../layouts/Zaklad.astro';
+import Ikona from '../../components/Ikona.astro';
+import Cenovka from '../../components/Cenovka.astro';
+import Stitek from '../../components/Stitek.astro';
+import DoplniFirma from '../../components/DoplniFirma.astro';
+import KonceptPoznamka from '../../components/KonceptPoznamka.astro';
+import Hlaska from '../../components/Hlaska.astro';
+import Drobecky from '../../components/Drobecky.astro';
+import LetakPas from '../../components/LetakPas.astro';
+import KontaktyTabulka from '../../components/KontaktyTabulka.astro';
+import PobockaKarta from '../../components/PobockaKarta.astro';
+import Galerie from '../../components/Galerie.astro';
+import Prohlizec from '../../components/Prohlizec.astro';
+import VypisTabulka from '../../components/VypisTabulka.astro';
+import Dlazdice from '../../components/Dlazdice.astro';
+import katalog from '../../data/katalog.json';
+import { POBOCKY, KONTAKTY, tel } from '../../data/firma.js';
+import { kartaHtml } from '../../lib/render.js';
+
+// počty štítků v kategorii Železářství, spočítané z ceníku
+const vZel = katalog.filter((p) => p.kat === 'zelezarstvi');
+const zelPocet = (st) => vZel.filter((p) => p.stitek === st).length;
+const ukazky = [51420, 20353, 3176, 62886, 40852].map((id) => katalog.find((p) => p.id === id));
+const tokeny = [
+  ['zp-green-brand', '#008f36', 'logo, nadpisy od 24 px', '4,2:1 na bílé'],
+  ['zp-green', '#346b3c', 'menu, tlačítka, odkazy', '6,3:1'],
+  ['zp-green-dark', '#1e5b27', 'horní lišta, patička, fokus', '8,1:1'],
+  ['zp-yellow-light', '#fbe475', 'písmo v zelené liště', '5,0:1 na #346b3c'],
+  ['zp-yellow', '#ffc92d', 'cenovky, Pronájem, Akce', 'text 10,6:1'],
+  ['zp-yellow-pale', '#fff3b5', 'pás s letákem, boxy', 'text 14,6:1'],
+  ['zp-red', '#e2031c', 'akční ceny, Super cena', '4,9:1'],
+  ['zp-ink', '#231f20', 'hlavní text', '16,3:1'],
+  ['zp-ink-muted', '#5c5a57', 'vedlejší text', '6,9:1'],
+  ['zp-paper', '#fcfbf6', 'pozadí', '—'],
+  ['zp-sage', '#eef3ee', 'hlavičky tabulek, filtry', 'text 14,5:1'],
+  ['zp-line', '#d4d3d4', 'čáry', '—'],
+  ['zp-field', '#767676', 'rámečky polí', '4,5:1'],
+  ['zp-badge-sale', '#b45309', 'štítek Výprodej', 'bílá 5,0:1'],
+  ['zp-badge-new', '#0b5cad', 'štítek Novinka', 'bílá 6,7:1'],
+];
+const pary = [
+  ['#231f20', '#ffffff', 'Hlavní text na bílé'],
+  ['#231f20', '#fcfbf6', 'Hlavní text na papíru'],
+  ['#5c5a57', '#ffffff', 'Vedlejší text na bílé'],
+  ['#5c5a57', '#fcfbf6', 'Vedlejší text na papíru'],
+  ['#346b3c', '#ffffff', 'Odkaz na bílé'],
+  ['#346b3c', '#fcfbf6', 'Odkaz na papíru'],
+  ['#fbe475', '#346b3c', 'Menu: žlutá na zelené'],
+  ['#ffffff', '#346b3c', 'Tlačítko: bílá na zelené'],
+  ['#ffffff', '#1e5b27', 'Patička, horní lišta'],
+  ['#fbe475', '#1e5b27', 'Nadpis v patičce'],
+  ['#1e5b27', '#ffc92d', 'Cenovka, Pronájem skladů'],
+  ['#231f20', '#ffc92d', 'Štítek Akce, text cenovky'],
+  ['#e2031c', '#ffffff', 'Akční cena'],
+  ['#ffffff', '#e2031c', 'Štítek Super cena'],
+  ['#ffffff', '#b45309', 'Štítek Výprodej'],
+  ['#ffffff', '#0b5cad', 'Štítek Novinka'],
+  ['#231f20', '#fff3b5', 'Text na pásu s letákem'],
+  ['#231f20', '#eef3ee', 'Text v hlavičce tabulky'],
+  ['#fbe475', '#231f20', 'Pruh Koncept'],
+  ['#767676', '#ffffff', 'Rámeček pole (netextový prvek, min. 3:1)'],
+];
+const fotky = ['Nová hala Bečváry', 'Zakladačový sklad', 'Regály se zakladači', 'Pohled k rampám'].map((popis, i) => ({ src: `/img/pronajem/becvary-${i + 1}.jpg`, popis }));
+---
+<Zaklad title="Komponenty" aktivni="">
+  <Drobecky polozky={[{ text: 'Úvod', href: '/' }, { text: 'O konceptu', href: '/koncept' }, { text: 'Komponenty' }]} />
+  <div class="wrap stranka-hlavicka">
+    <h1>Komponenty</h1>
+    <p class="perex">Všechny stavební prvky nového webu na jedné stránce. Barvy, písmo a rozměry jsou jen v souboru tokenů, takže vzhled jde vyměnit bez zásahu do dat a logiky.</p>
+  </div>
+
+  <div class="wrap">
+    <section class="sekce sekce--uzka" aria-labelledby="k-barvy">
+      <h2 id="k-barvy">Barvy</h2>
+      <p class="text">13 tokenů z originálu (11 změřených, 2 nové šedé) a 2 barvy štítků. Kontrast spočítaný podle WCAG 2.x živě v prohlížeči.</p>
+      <ul class="vzorky">
+        {tokeny.map(([n, hex, k, c]) => <li><div class="barva" style={`background:${hex}`}></div><div class="popis"><code>--{n}</code><br /><strong>{hex}</strong><br />{k}<br /><span class="tlumene">{c}</span></div></li>)}
+      </ul>
+      <h3>Kontrola kontrastu všech použitých dvojic</h3>
+      <div class="ukazka ukazka--plna">
+        <table class="kontrast" data-kontrast>
+          <thead><tr><th>Dvojice</th><th>Ukázka</th><th>Kontrast</th><th>Výsledek</th></tr></thead>
+          <tbody>
+            {pary.map(([fg, bg, popis]) => <tr data-fg={fg} data-bg={bg}><td>{popis}</td><td><span class="vzor" style={`color:${fg};background:${bg};${bg === '#ffffff' || bg === '#fcfbf6' ? 'box-shadow:inset 0 0 0 1px #d4d3d4' : ''}`}>Aa 1 490,40 Kč</span></td><td class="cisla" data-pomer>…</td><td data-vysledek>…</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sekce sekce--uzka" aria-labelledby="k-pismo">
+      <h2 id="k-pismo">Písmo</h2>
+      <div class="ukazka">
+        <p style="font-family:var(--font-head);font-weight:700;font-size:var(--fs-h1);line-height:1.1;color:var(--zp-green-dark);margin-bottom:8px">H1 Velkoobchod železářství</p>
+        <p style="font-family:var(--font-head);font-weight:600;font-size:var(--fs-h2);line-height:1.2;margin-bottom:8px">H2 Výhodné nabídky</p>
+        <p style="font-family:var(--font-head);font-weight:600;font-size:var(--fs-h3);margin-bottom:8px">H3 Hrušovany u Brna</p>
+        <p>Text 17 px Barlow: Příliš žluťoučký kůň úpěl ďábelské ódy. „Uvozovky“ a ť, ď, ň, ů.</p>
+        <p class="cisla" style="font-size:15px">Tabulkové číslice: 1 490,40 · 10 336,13 · 0,98 · 48 521,00</p>
+        <p class="maly tlumene">Drobný text 14 px, minimum na webu.</p>
+      </div>
+    </section>
+
+    <section class="sekce sekce--uzka" aria-labelledby="k-tlacitka">
+      <h2 id="k-tlacitka">Tlačítka, štítky, cenovky</h2>
+      <div class="ukazka">
+        <div class="ukazka-radek" style="margin-bottom:24px">
+          <a class="tlacitko" href="#k-tlacitka"><Ikona n="shopping-cart" />Do košíku</a>
+          <a class="tlacitko tlacitko--obrys" href="#k-tlacitka">Registrace</a>
+          <a class="tlacitko tlacitko--zluta" href="#k-tlacitka">Poptat pronájem</a>
+          <button class="tlacitko tlacitko--mala" type="button">Malé tlačítko</button>
+          <button class="tlacitko" type="button" disabled>Nedostupné</button>
+        </div>
+        <div class="ukazka-radek" style="margin-bottom:24px">
+          <Stitek s="super" /><Stitek s="akce" /><Stitek s="sale" /><Stitek s="new" /><span class="stitek stitek--neutral">Drogerie</span><DoplniFirma />
+        </div>
+        <div class="ukazka-radek">
+          <Cenovka p={ukazky[0]} velikost="l" />
+          <Cenovka p={ukazky[1]} velikost="l" />
+          <Cenovka p={ukazky[0]} velikost="m" />
+          <Cenovka p={ukazky[3]} velikost="s" />
+        </div>
+      </div>
+    </section>
+
+    <section class="sekce sekce--uzka" aria-labelledby="k-dlazdice">
+      <h2 id="k-dlazdice">Dlaždice kategorií a karty produktů</h2>
+      <Dlazdice />
+      <div class="mrizka" style="margin-top:24px" set:html={ukazky.slice(0, 4).map(kartaHtml).join('')} />
+    </section>
+
+    <section class="sekce sekce--uzka" aria-labelledby="k-vypis">
+      <h2 id="k-vypis">Řádek výpisu, množství a košík</h2>
+      <p class="text">Nepřihlášený zákazník vidí jednu výzvu nad výpisem. Přihlášený (v ukázce stačí <a href="/cs/prihlaseni">přihlásit se</a> čímkoli) vidí množství s tlačítky + a − a tlačítko do košíku.</p>
+      <div class="vyzva-prihlaseni jen-neprihlaseni">
+        <p><strong>Ceny vidí všichni, nakupovat mohou registrovaní podnikatelé.</strong> Po přihlášení zadáte množství přímo ve výpisu.</p>
+        <div class="vyzva-prihlaseni__tlacitka"><a class="tlacitko tlacitko--mala" href="/cs/prihlaseni">Přihlásit</a><a class="tlacitko tlacitko--obrys tlacitko--mala" href="/cs/registrace">Registrace</a></div>
+      </div>
+      <VypisTabulka polozky={ukazky} popisek="Ukázka výpisu" />
+      <nav class="strankovani" aria-label="Stránkování (ukázka)">
+        <p class="strankovani__info">Strana 1 z 47</p>
+        <ul class="strankovani__cisla"><li><span class="aktualni" aria-current="page">1</span></li><li><a href="#k-vypis">2</a></li><li><a href="#k-vypis">3</a></li><li><span class="vypustka">…</span></li><li><a href="#k-vypis">47</a></li></ul>
+        <div class="strankovani__krok"><a class="neaktivni" href="#k-vypis" aria-disabled="true"><Ikona n="chevron-left" /><span class="sr-only">Předchozí</span></a><a href="#k-vypis">Další <Ikona n="chevron-right" /></a></div>
+      </nav>
+    </section>
+
+    <section class="sekce sekce--uzka" aria-labelledby="k-zalozky">
+      <h2 id="k-zalozky">Záložky a filtry</h2>
+      <ul class="zalozky"><li><a href="#k-zalozky" aria-current="page">Vše <span class="pocet">98</span></a></li><li><a href="#k-zalozky">Super cena <span class="pocet">6</span></a></li><li><a href="#k-zalozky">Akce <span class="pocet">0</span></a></li><li><a href="#k-zalozky">Výprodej <span class="pocet">92</span></a></li><li><a href="#k-zalozky">Novinky <span class="pocet">0</span></a></li></ul>
+      <div class="filtry" style="max-width:300px;position:static">
+        <h3 style="font-size:19px">Štítky v Železářství</h3>
+        <label class="zaskrt"><input type="checkbox" checked /> Super cena <span class="pocet">{zelPocet('super')}</span></label>
+        <label class="zaskrt"><input type="checkbox" /> Výprodej <span class="pocet">{zelPocet('sale')}</span></label>
+      </div>
+    </section>
+
+    <section class="sekce sekce--uzka" aria-labelledby="k-hlasky">
+      <h2 id="k-hlasky">Hlášky a poznámky</h2>
+      <Hlaska typ="uspech" nadpis="Přidáno do košíku">Souprava kotlová, 1 ks.</Hlaska>
+      <Hlaska typ="info" nadpis="Ukázka">V konceptu se nic neodesílá.</Hlaska>
+      <Hlaska typ="chyba" nadpis="Vyplňte IČO">IČO má 8 číslic.</Hlaska>
+      <KonceptPoznamka><p>Takto jsou na stránkách označené věci, které musí doplnit nebo potvrdit firma.</p></KonceptPoznamka>
+    </section>
+
+    <section class="sekce sekce--uzka" aria-labelledby="k-formular">
+      <h2 id="k-formular">Formulář</h2>
+      <form class="formular ukazka" novalidate onsubmit="return false">
+        <div class="pole"><label for="k-ico">IČO <span class="povinne">(povinné)</span></label><input id="k-ico" type="text" inputmode="numeric" autocomplete="off" aria-describedby="k-ico-n" /><p class="pole__napoveda" id="k-ico-n">8 číslic, údaje z ARES doplníme v ostré verzi.</p></div>
+        <div class="pole je-chyba"><label for="k-tel">Telefon <span class="povinne">(povinné)</span></label><input id="k-tel" type="tel" value="321" aria-invalid="true" aria-describedby="k-tel-ch" /><p class="pole__chyba" id="k-tel-ch"><Ikona n="circle-alert" />Zadejte celé telefonní číslo.</p></div>
+        <div class="pole"><label for="k-kod">Kód</label><div class="pole__heslo"><input id="k-kod" type="password" value="tajne" /><button class="tlacitko tlacitko--obrys" type="button">Zobrazit</button></div></div>
+      </form>
+    </section>
+
+    <section class="sekce sekce--uzka" aria-labelledby="k-pobocka">
+      <h2 id="k-pobocka">Karta pobočky a kontakty</h2>
+      <div class="mrizka mrizka--2"><PobockaKarta p={POBOCKY[2]} /></div>
+      <div style="margin-top:24px"><KontaktyTabulka stredisko={KONTAKTY[5].stredisko} lide={KONTAKTY[5].lide} /></div>
+    </section>
+
+    <section class="sekce sekce--uzka" aria-labelledby="k-galerie">
+      <h2 id="k-galerie">Galerie</h2>
+      <Galerie id="ukazka" fotky={fotky} />
+    </section>
+  </div>
+  <section class="sekce sekce--uzka" aria-label="Pás s letákem"><LetakPas /></section>
+  <div class="wrap">
+    <section class="sekce sekce--uzka" aria-labelledby="k-drobecky">
+      <h2 id="k-drobecky">Drobečková navigace a odkaz Nahoru</h2>
+      <div class="ukazka"><nav class="drobecky" aria-label="Ukázka drobečků"><ol><li><a href="/cs/e-shop">E-shop</a></li><li><a href="/cs/e-shop/zelezarstvi">Železářství</a></li><li><span>Souprava kotlova, 14l kotlik</span></li></ol></nav>
+      <a class="nahoru" href="#obsah"><Ikona n="arrow-up" />Nahoru</a></div>
+    </section>
+  </div>
+  <Prohlizec />
+  <script>
+    // Živý výpočet kontrastu podle WCAG 2.x
+    const lum = (hex) => {
+      const c = hex.replace('#', '').match(/../g).map((x) => parseInt(x, 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    };
+    document.querySelectorAll('[data-kontrast] tr[data-fg]').forEach((tr) => {
+      const a = lum(tr.dataset.fg), b = lum(tr.dataset.bg);
+      const r = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      const netext = tr.textContent.includes('netextový');
+      const ok = r >= (netext ? 3 : 4.5);
+      tr.querySelector('[data-pomer]').textContent = `${r.toFixed(2).replace('.', ',')} : 1`;
+      tr.querySelector('[data-vysledek]').innerHTML = ok ? '<span class="stitek stitek--neutral">projde AA</span>' : '<strong style="color:#e2031c">neprojde</strong>';
+      tr.dataset.ok = ok ? '1' : '0';
+    });
+  </script>
+</Zaklad>

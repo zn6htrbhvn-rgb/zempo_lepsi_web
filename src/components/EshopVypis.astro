@@ -1,0 +1,46 @@
+---
+// Výpis zboží s lištou (počet, řazení, počet na stránku), výzvou k přihlášení, tabulkou a stránkováním.
+// Build vykreslí první stranu výchozího řazení; další strany, řazení a filtry řeší src/scripts/vypis.js.
+import VypisTabulka from './VypisTabulka.astro';
+import Ikona from './Ikona.astro';
+import { RAZENI, RAZENI_HLEDANI, strankovaniHtml } from '../lib/render.js';
+import { polozek } from '../lib/format.js';
+const {
+  polozky = [],          // všechny položky výpisu ve výchozím pořadí (pro build)
+  zdroj = 'katalog',     // katalog | vlozeno | hledani
+  kat = 'cely-sortiment',
+  vlozit = null,         // { kategorie, polozky } v kompaktním tvaru pro zdroj "vlozeno"
+  filtry = false,        // tlačítko Filtry na telefonu
+  popisek = 'Seznam zboží',
+  vyzva = true,
+} = Astro.props;
+const razeni = zdroj === 'hledani' ? RAZENI_HLEDANI : RAZENI;
+const prvni = polozky.slice(0, 100);
+const ssr = zdroj !== 'hledani';
+---
+<div class="vypis-obal" data-vypis data-zdroj={zdroj} data-kat={kat} data-ssr={ssr ? '1' : '0'}>
+  {vlozit && <script type="application/json" data-vypis-data set:html={JSON.stringify(vlozit)} />}
+  <div class="vypis-lista" hidden={zdroj === 'hledani'}>
+    <p class="vypis-lista__pocet" data-vypis-pocet tabindex="-1" aria-live="polite">{ssr ? polozek(polozky.length) : ''}</p>
+    <div class="vypis-lista__ovladani">
+      {filtry && <button type="button" class="tlacitko tlacitko--obrys tlacitko--mala filtry-tlacitko" data-otevrit-filtry aria-haspopup="dialog" aria-controls="panel-filtru"><Ikona n="sliders-horizontal" />Filtry <span data-pocet-filtru></span></button>}
+      <label class="pole-inline">Řadit
+        <select data-vypis-razeni>{Object.entries(razeni).map(([k, r]) => <option value={k}>{r.label}</option>)}</select>
+      </label>
+      <label class="pole-inline">Na stránce
+        <select data-vypis-na-stranku><option>100</option><option>250</option><option>500</option></select>
+      </label>
+    </div>
+  </div>
+  {vyzva && (
+    <div class="vyzva-prihlaseni jen-neprihlaseni">
+      <p><strong>Ceny vidí všichni, nakupovat mohou registrovaní podnikatelé.</strong> Po přihlášení zadáte množství přímo ve výpisu.</p>
+      <div class="vyzva-prihlaseni__tlacitka"><a class="tlacitko tlacitko--mala" href="/cs/prihlaseni">Přihlásit</a><a class="tlacitko tlacitko--obrys tlacitko--mala" href="/cs/registrace">Registrace</a></div>
+    </div>
+  )}
+  <VypisTabulka polozky={ssr ? prvni : []} popisek={popisek} />
+  <nav class="strankovani" aria-label="Stránkování" data-vypis-strankovani set:html={ssr ? strankovaniHtml(polozky.length, 0, 100, (l) => `?lim=${l}`) : ''} />
+  <div class="vypis-prazdno" data-vypis-prazdno hidden={!(ssr && polozky.length === 0)}>
+    <slot name="prazdno"><p>Tady teď nic není.</p></slot>
+  </div>
+</div>

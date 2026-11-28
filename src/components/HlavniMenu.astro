@@ -1,0 +1,42 @@
+---
+import meta from '../data/katalog-meta.json';
+import { VSECHNY_KATEGORIE } from '../lib/config.js';
+import { formatCislo } from '../lib/format.js';
+import Ikona from './Ikona.astro';
+const { aktivni } = Astro.props;
+const pocet = Object.fromEntries(meta.kategorie.map((k) => [k.slug, k.pocet]));
+const POLOZKY = [
+  { klic: 'eshop', href: '/cs/e-shop', text: 'E-shop' },
+  { klic: 'letak', href: '/cs/letak', text: 'Akční leták' },
+  { klic: 'ceniky', href: '/cs/ceniky', text: 'Ceníky' },
+  { klic: 'pobocky', href: '/cs/pobocky', text: 'Pobočky' },
+  { klic: 'kontakty', href: '/cs/kontakty', text: 'Kontakty' },
+  { klic: 'o-spolecnosti', href: '/cs/o-spolecnosti', text: 'O společnosti' },
+];
+---
+<nav class="hlavni-menu" aria-label="Hlavní menu">
+  <div class="wrap">
+    <ul class="hlavni-menu__seznam">
+      {POLOZKY.map((p) => (
+        <li data-menu-polozka={p.klic === 'eshop' ? 'eshop' : undefined}>
+          <a class="hlavni-menu__odkaz" href={p.href} aria-current={aktivni === p.klic ? 'page' : undefined}>{p.text}</a>
+          {p.klic === 'eshop' && (
+            <>
+              <button type="button" class="hlavni-menu__rozbalit" aria-expanded="false" aria-controls="podmenu-eshop">
+                <Ikona n="chevron-down" /><span class="sr-only">Kategorie e-shopu</span>
+              </button>
+              <ul class="podmenu" id="podmenu-eshop" hidden>
+                <li><a href="/cs/e-shop"><span>Výhodné nabídky</span><span class="pocet">{meta.stitky.super + meta.stitky.sale + meta.stitky.akce + meta.stitky.new}</span></a></li>
+                {VSECHNY_KATEGORIE.map((k) => (
+                  <li><a href={`/cs/e-shop/${k.slug}`}><span>{k.nazev}</span><span class="pocet">{formatCislo(pocet[k.slug])}</span></a></li>
+                ))}
+                <li class="podmenu__oddel"><a href="/cs/e-shop/jak-objednat">Jak nakoupit</a></li>
+              </ul>
+            </>
+          )}
+        </li>
+      ))}
+      <li class="hlavni-menu__pronajem"><a class="hlavni-menu__odkaz" href="/cs/pronajem" aria-current={aktivni === 'pronajem' ? 'page' : undefined}>Pronájem skladů</a></li>
+    </ul>
+  </div>
+</nav>

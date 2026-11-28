@@ -1,0 +1,44 @@
+---
+// Levý sloupec e-shopu: kategorie, štítky (jen ty, které v kategorii jsou) a ceník kategorie ke stažení.
+// Na telefonu a tabletu se stejný blok přesune do spodního panelu (src/scripts/vypis.js).
+import meta from '../data/katalog-meta.json';
+import { VSECHNY_KATEGORIE, STITKY, PORADI_STITKU } from '../lib/config.js';
+import { formatCislo, velikostSouboru } from '../lib/format.js';
+import Ikona from './Ikona.astro';
+const { aktivni, polozky = [] } = Astro.props;
+const pocet = Object.fromEntries(meta.kategorie.map((k) => [k.slug, k.pocet]));
+const vyhodne = Object.values(meta.stitky).reduce((a, b) => a + b, 0);
+const stitky = PORADI_STITKU.map((s) => [s, polozky.filter((p) => p.stitek === s).length]).filter(([, n]) => n > 0);
+const cenik = meta.kategorie.find((k) => k.slug === aktivni);
+---
+<aside class="filtry" data-filtry aria-label="Kategorie a filtry">
+  <h2>Kategorie</h2>
+  <ul class="filtry__kat">
+    <li><a href="/cs/e-shop" aria-current={aktivni === 'vyhodne' ? 'page' : undefined}><span>Výhodné nabídky</span><span class="pocet">{vyhodne}</span></a></li>
+    {VSECHNY_KATEGORIE.map((k) => (
+      <li><a href={`/cs/e-shop/${k.slug}`} aria-current={aktivni === k.slug ? 'page' : undefined}><span>{k.nazev}</span><span class="pocet">{formatCislo(pocet[k.slug])}</span></a></li>
+    ))}
+  </ul>
+  {stitky.length > 0 && (
+    <fieldset class="filtry__stitky">
+      <legend><h2>Štítky</h2></legend>
+      {stitky.map(([s, n]) => (
+        <label class="zaskrt"><input type="checkbox" value={s} data-stitek-filtr /> {STITKY[s].nazev} <span class="pocet">{n}</span></label>
+      ))}
+    </fieldset>
+  )}
+  {cenik && (
+    <>
+      <h2>Ceník ke stažení</h2>
+      <p class="filtry__cenik"><a href={`/docs/ceniky/${cenik.soubor}`} download><Ikona n="file-spreadsheet" />{cenik.soubor}</a> <span class="tlumene maly">XLS, {velikostSouboru(cenik.velikost)}</span></p>
+    </>
+  )}
+</aside>
+<dialog class="spodni-panel" id="panel-filtru" aria-labelledby="panel-filtru-nadpis">
+  <div class="spodni-panel__hlava">
+    <h2 id="panel-filtru-nadpis">Kategorie a filtry</h2>
+    <button type="button" class="hlavicka__odkaz" data-zavrit-filtry><Ikona n="x" /><span class="sr-only">Zavřít</span></button>
+  </div>
+  <div class="spodni-panel__telo"></div>
+  <div class="spodni-panel__pata"><button type="button" class="tlacitko" data-zavrit-filtry style="width:100%">Zobrazit položky</button></div>
+</dialog>

@@ -1,0 +1,109 @@
+---
+// Pronájem skladů: získat poptávku. 4 areály s parametry, galerií a mapou, ceny jen u Bečvár (tak je uvádí web).
+// Poptávkový formulář v ukázce nic neodesílá.
+import Zaklad from '../../layouts/Zaklad.astro';
+import Drobecky from '../../components/Drobecky.astro';
+import Ikona from '../../components/Ikona.astro';
+import Galerie from '../../components/Galerie.astro';
+import Prohlizec from '../../components/Prohlizec.astro';
+import KonceptPoznamka from '../../components/KonceptPoznamka.astro';
+import { PRONAJEM } from '../../data/obsah.js';
+import { mapyUrl, tel } from '../../data/firma.js';
+const K = PRONAJEM.kontakt;
+const fotky = (a) => a.fotky.map((popis, i) => ({ src: `/img/pronajem/${a.id}-${i + 1}.jpg`, popis }));
+---
+<Zaklad title="Pronájem skladů" description="Pronájem skladů a kanceláří: Velká Bystřice u Olomouce, Hrušovany u Brna, Sulejovice u Lovosic a Bečváry." aktivni="pronajem">
+  <Drobecky polozky={[{ text: 'Úvod', href: '/' }, { text: 'Pronájem skladů' }]} />
+  <div class="wrap">
+    <header class="stranka-hlavicka">
+      <h1>Pronájem skladů</h1>
+      <p class="perex">{PRONAJEM.uvod}</p>
+    </header>
+    <ul class="mrizka" style="list-style:none;padding:0">
+      {PRONAJEM.arealy.map((a) => (
+        <li style="margin:0"><a class="areal-karta" href={`#${a.id}`}>
+          <img src={`/img/pronajem/${a.id}-1.jpg`} alt="" width="98" height="66" />
+          <span class="areal-karta__telo"><strong>{a.nazev}</strong><span>{a.klic}</span></span>
+        </a></li>
+      ))}
+    </ul>
+    <p class="pronajem-kontakt"><Ikona n="phone" />Poptávky: <a class="tel" href={tel(K.telefon)}>{K.telefon}</a>, <a href={`mailto:${K.email}`}>{K.email}</a> nebo <a href="#poptavka">formulář níže</a></p>
+
+    {PRONAJEM.arealy.map((a) => (
+      <section class="areal" id={a.id} aria-labelledby={`${a.id}-nadpis`}>
+        <h2 id={`${a.id}-nadpis`}>{a.nazev}</h2>
+        <p class="areal__podnadpis">{a.typ} · {a.popis}</p>
+        {a.text && <p class="text">{a.text}</p>}
+        <table class="param-tabulka">
+          <caption class="sr-only">Parametry: {a.nazev}</caption>
+          <tbody>{a.parametry.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+        </table>
+        {a.ceny && (
+          <>
+            <h3>Ceny pronájmu</h3>
+            <ul class="ceny-pronajem">
+              {a.ceny.map(([co, kolik]) => <li class="karta"><span class="tlumene maly">{co}</span><br /><strong class="cisla">{kolik}</strong></li>)}
+            </ul>
+          </>
+        )}
+        <h3>Fotky</h3>
+        <Galerie id={a.id} fotky={fotky(a)} />
+        <p class="areal__akce">
+          <a class="tlacitko tlacitko--obrys tlacitko--mala" href={mapyUrl(a.adresaMapy)} target="_blank" rel="noopener"><Ikona n="map-pin" />Mapa: {a.adresaMapy}<span class="sr-only"> – otevře se v novém okně</span></a>
+          <a class="tlacitko tlacitko--zluta tlacitko--mala" href={`?areal=${a.id}#poptavka`} data-poptat={a.id}>Poptat pronájem</a>
+        </p>
+        {a.adresaChybi && <p class="maly tlumene">Přesnou adresu areálu <em class="doplni-firma">doplní firma</em>, dnešní web uvádí jen obec.</p>}
+        {a.sal && (
+          <div class="karta sal">
+            <h3 style="margin-top:0">Společenský sál, salonek a vinný sklípek</h3>
+            <p style="margin:0">{a.sal}</p>
+          </div>
+        )}
+      </section>
+    ))}
+
+    <section class="areal" id="poptavka" aria-labelledby="poptavka-nadpis">
+      <h2 id="poptavka-nadpis">Poptávka pronájmu</h2>
+      <p>Napište, co potřebujete, nebo volejte <a class="tel" href={tel(K.telefon)}>{K.telefon}</a>.</p>
+      <form class="formular formular--2 karta-formular" data-poptavka novalidate>
+        <div class="pole"><label for="pp-jmeno">Jméno <span class="povinne">(povinné)</span></label><input id="pp-jmeno" name="jmeno" type="text" autocomplete="name" required /></div>
+        <div class="pole"><label for="pp-firma">Firma <span class="povinne">(nepovinné)</span></label><input id="pp-firma" name="firma" type="text" autocomplete="organization" /></div>
+        <div class="pole"><label for="pp-telefon">Telefon <span class="povinne">(povinné)</span></label><input id="pp-telefon" name="telefon" type="tel" autocomplete="tel" required /></div>
+        <div class="pole"><label for="pp-email">E-mail <span class="povinne">(povinné)</span></label><input id="pp-email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="pole"><label for="pp-areal">Areál</label>
+          <select id="pp-areal" name="areal">{PRONAJEM.arealy.map((a) => <option value={a.id}>{a.nazev}</option>)}<option value="nevim">Zatím nevím</option></select>
+        </div>
+        <div class="pole"><label for="pp-plocha">Potřebná plocha v m² <span class="povinne">(nepovinné)</span></label><input id="pp-plocha" name="plocha" type="number" min="1" inputmode="numeric" /></div>
+        <div class="pole"><label for="pp-od">Od kdy <span class="povinne">(nepovinné)</span></label><input id="pp-od" name="od" type="date" /></div>
+        <div class="pole cela"><label for="pp-zprava">Zpráva <span class="povinne">(nepovinné)</span></label><textarea id="pp-zprava" name="zprava" rows="4" placeholder="Např. sklad pro palety, kancelář, vlečka…"></textarea></div>
+        <p class="pole__chyba cela" data-poptavka-chyba hidden><Ikona n="circle-alert" />Vyplňte jméno, telefon a e-mail.</p>
+        <div class="cela"><button class="tlacitko tlacitko--zluta" type="submit">Odeslat poptávku</button></div>
+        <div class="cela" data-poptavka-hotovo hidden tabindex="-1"><div class="hlaska hlaska--info" role="status"><Ikona n="info" /><div><strong>Ukázka: nic se neodeslalo</strong><p>V ostré verzi přijde poptávka na {K.email}.</p></div></div></div>
+      </form>
+    </section>
+    <KonceptPoznamka>Fotky jsou malé náhledy z dnešního webu (98 × 66 px), ve vyšším rozlišení je dodá firma. Parametry a ceny jsou beze změny z dnešní stránky Pronájem.</KonceptPoznamka>
+  </div>
+  <Prohlizec />
+</Zaklad>
+
+<script>
+  const form = document.querySelector('[data-poptavka]');
+  const areal = new URLSearchParams(location.search).get('areal');
+  if (areal) form.areal.value = areal;
+  document.querySelectorAll('[data-poptat]').forEach((a) => a.addEventListener('click', () => { form.areal.value = a.dataset.poptat; }));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const povinne = ['jmeno', 'telefon', 'email'].map((n) => form[n]);
+    let prvni = null;
+    for (const el of povinne) {
+      const ok = el.name === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()) : !!el.value.trim();
+      el.closest('.pole').classList.toggle('je-chyba', !ok);
+      el.setAttribute('aria-invalid', String(!ok));
+      if (!ok && !prvni) prvni = el;
+    }
+    form.querySelector('[data-poptavka-chyba]').hidden = !prvni;
+    const hotovo = form.querySelector('[data-poptavka-hotovo]');
+    if (prvni) { hotovo.hidden = true; prvni.focus(); return; }
+    hotovo.hidden = false; hotovo.focus();
+  });
+</script>

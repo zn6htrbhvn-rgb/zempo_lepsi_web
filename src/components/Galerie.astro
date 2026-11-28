@@ -1,0 +1,11 @@
+---
+// Mřížka náhledů a zvětšení v nativním <dialog>. Posun prstem na telefonu (galerie.js).
+const { id, fotky } = Astro.props; // [{src, popis}]
+---
+<ul class="galerie" data-galerie={id}>
+  {fotky.map((f, i) => (
+    <li><button type="button" data-index={i} data-src={f.src} data-popis={f.popis}>
+      <img src={f.src} alt="" width="98" height="66" loading="lazy" /><span>{f.popis}</span><span class="sr-only"> – zvětšit</span>
+    </button></li>
+  ))}
+</ul>

@@ -1,0 +1,3 @@
+# Koncept redesignu, není oficiální web ZEMPOMARKET a.s. Neindexovat.
+User-agent: *
+Disallow: /

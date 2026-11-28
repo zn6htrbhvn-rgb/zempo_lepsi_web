@@ -1,0 +1,45 @@
+---
+// Obchodní podmínky: obsah 17 kapitol s kotvami, čitelná šířka řádku, verze pro tisk. Text beze změny.
+import Zaklad from '../../layouts/Zaklad.astro';
+import Drobecky from '../../components/Drobecky.astro';
+import Ikona from '../../components/Ikona.astro';
+import KonceptPoznamka from '../../components/KonceptPoznamka.astro';
+import { nactiPodminky } from '../../lib/podminky.js';
+const { kapitoly, podpis } = nactiPodminky();
+---
+<Zaklad title="Obchodní podmínky" description="Obchodní podmínky ZEMPOMARKET a.s. Bečváry pro registrované kupující podnikatele, platné od 31. 5. 2012.">
+  <Drobecky polozky={[{ text: 'Úvod', href: '/' }, { text: 'Obchodní podmínky' }]} />
+  <div class="wrap">
+    <header class="stranka-hlavicka">
+      <h1>Obchodní podmínky</h1>
+      <p class="perex">Platné od 31. 5. 2012. {kapitoly.length} kapitol.</p>
+      <p class="bez-tisku" style="margin-top:var(--s3)"><button type="button" class="tlacitko tlacitko--obrys tlacitko--mala" data-tisk><Ikona n="printer" />Vytisknout</button></p>
+    </header>
+    <details class="op-toc" data-op-obsah>
+      <summary>Obsah</summary>
+      <ol class="op-obsah">
+        {kapitoly.map((k) => <li><a href={`#kapitola-${k.cislo}`}>{k.cislo}. {k.nazev}</a></li>)}
+      </ol>
+    </details>
+    <div class="op-text obsah">
+      {kapitoly.map((k) => (
+        <section id={`kapitola-${k.cislo}`} aria-labelledby={`kapitola-${k.cislo}-nadpis`}>
+          <h2 id={`kapitola-${k.cislo}-nadpis`}>{k.cislo}. {k.nazev}</h2>
+          <Fragment set:html={k.html} />
+          <p class="bez-tisku"><a href="#obsah" class="nahoru"><Ikona n="arrow-up" />Nahoru</a></p>
+        </section>
+      ))}
+      {podpis.length > 0 && <p class="podpis">{podpis.map((p, i) => <>{i > 0 && <br />}{p}</>)}</p>}
+    </div>
+    <div class="bez-tisku">
+      <KonceptPoznamka nadpis="Pro firmu">Text je beze změny včetně překlepů. Podmínky odkazují na obchodní zákoník a zákon č. 101/2000 Sb., které už neplatí. Doporučujeme aktualizaci s právníkem; tahle poznámka není právní rada.</KonceptPoznamka>
+    </div>
+  </div>
+</Zaklad>
+
+<script>
+  const d = document.querySelector('[data-op-obsah]');
+  if (d && matchMedia('(min-width: 768px)').matches) d.open = true;
+  document.querySelector('[data-tisk]')?.addEventListener('click', () => window.print());
+  // odkaz z jiné stránky na kapitolu: obsah na telefonu zůstane zavřený, kapitola se ukáže
+</script>

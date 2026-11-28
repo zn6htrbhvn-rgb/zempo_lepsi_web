@@ -1,0 +1,41 @@
+---
+// Výsledky hledání na adrese ?q=…&rozsah=…, kterou jde sdílet. Starý POST (needle, haystack) přesměruje server.
+// Hledá se v prohlížeči nad katalogem (src/scripts/vypis.js), stránka z buildu je jen kostra.
+import Zaklad from '../../../layouts/Zaklad.astro';
+import Drobecky from '../../../components/Drobecky.astro';
+import Hledani from '../../../components/Hledani.astro';
+import EshopVypis from '../../../components/EshopVypis.astro';
+import { KATEGORIE } from '../../../lib/config.js';
+import { odbytKategorie, tel, FIRMA } from '../../../data/firma.js';
+const odbyty = KATEGORIE.map((k) => ({ k, o: odbytKategorie(k.slug) })).filter((x) => x.o);
+---
+<Zaklad title="Hledání v katalogu" aktivni="eshop" eshop>
+  <Fragment slot="head">
+    <!-- s dotazem v adrese se velké hledací pole schová hned, ne až po načtení skriptu (stránka pak neposkočí) -->
+    <script is:inline>try { if ((new URLSearchParams(location.search).get('q') || '').trim()) document.documentElement.setAttribute('data-hledani-q', ''); } catch (e) {}</script>
+  </Fragment>
+  <Drobecky polozky={[{ text: 'E-shop', href: '/cs/e-shop' }, { text: 'Výsledky hledání' }]} />
+  <div class="wrap">
+    <header class="stranka-hlavicka stranka-hlavicka--eshop">
+      <h1 data-hledani-nadpis aria-live="polite">Hledání v katalogu</h1>
+    </header>
+    <div data-hledani-bez-dotazu>
+      <div class="velke-hledani"><Hledani id="hledani-stranka" velke /></div>
+      <p class="tlumene">Hledá se bez ohledu na diakritiku a velká písmena. Číslo položky vede rovnou na detail.</p>
+    </div>
+    <noscript><p class="hlaska hlaska--info">Hledání v ukázce běží v prohlížeči a potřebuje zapnutý JavaScript.</p></noscript>
+    <nav class="hledani-kategorie" data-hledani-kategorie aria-label="Hledat v kategorii" hidden></nav>
+    <EshopVypis zdroj="hledani" popisek="Výsledky hledání">
+      <Fragment slot="prazdno">
+        <h2 class="h3">Nic jsme nenašli</h2>
+        <p>Zkuste kratší nebo jiné slovo, třeba jen začátek názvu. Názvy v katalogu jsou bez diakritiky a často zkrácené (např. „Cist.pr.“).</p>
+        <div data-hledani-podobne></div>
+        <h2 class="h3" style="margin-top:24px">Zeptejte se na odbytu</h2>
+        <ul class="odbyty">
+          {odbyty.map(({ k, o }) => <li>{k.nazev}: <a class="tel" href={tel(o.telefon)}>{o.telefon}</a></li>)}
+          <li>Centrála: <a class="tel" href={tel(FIRMA.telefon)}>{FIRMA.telefon}</a></li>
+        </ul>
+      </Fragment>
+    </EshopVypis>
+  </div>
+</Zaklad>

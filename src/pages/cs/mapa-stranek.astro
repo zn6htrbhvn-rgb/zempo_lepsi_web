@@ -1,0 +1,31 @@
+---
+// Mapa stránek: generovaná ze struktury webu (src/data/struktura.js).
+import Zaklad from '../../layouts/Zaklad.astro';
+import Drobecky from '../../components/Drobecky.astro';
+import { STRUKTURA, KONCEPT_STRANKY } from '../../data/struktura.js';
+import katalog from '../../data/katalog.json';
+import { formatCislo } from '../../lib/format.js';
+---
+<Zaklad title="Mapa stránek">
+  <Drobecky polozky={[{ text: 'Úvod', href: '/' }, { text: 'Mapa stránek' }]} />
+  <div class="wrap">
+    <header class="stranka-hlavicka"><h1>Mapa stránek</h1></header>
+    <nav class="mapa-stranek obsah" aria-label="Mapa stránek">
+      <ul>
+        {STRUKTURA.map((s) => (
+          <li>
+            <a href={s.href}>{s.nazev}</a>
+            {s.deti && (
+              <ul>
+                {s.deti.map((d) => <li><a href={d.href}>{d.nazev}</a></li>)}
+                <li class="tlumene">a {formatCislo(katalog.length)} stránek detailu produktu</li>
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+      <h2 class="h3">Ukázka konceptu</h2>
+      <ul>{KONCEPT_STRANKY.map((s) => <li><a href={s.href}>{s.nazev}</a></li>)}</ul>
+    </nav>
+  </div>
+</Zaklad>
