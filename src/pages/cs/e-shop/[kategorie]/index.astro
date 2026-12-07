@@ -18,7 +18,7 @@ const polozky = (k.slug === 'cely-sortiment' ? katalog : katalog.filter((p) => p
 const m = meta.kategorie.find((x) => x.slug === k.slug);
 ---
 <Zaklad title={`${k.nazev} | E-shop`} description={`${k.nazev}: ${polozek(polozky.length)} ve velkoobchodě ZEMPOMARKET a.s. Bečváry. Ceny bez DPH pro podnikatele.`} aktivni="eshop" eshop>
-  <Drobecky polozky={[{ text: 'E-shop', href: '/cs/e-shop' }, { text: k.nazev }]} />
+  <Drobecky polozky={[{ text: 'Úvod', href: '/' }, { text: 'E-shop', href: '/cs/e-shop' }, { text: k.nazev }]} />
   <div class="wrap">
     <header class="stranka-hlavicka stranka-hlavicka--eshop">
       <h1>{k.nazev}</h1>

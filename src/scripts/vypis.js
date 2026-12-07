@@ -4,7 +4,7 @@
 import { nactiKatalog } from './katalog.js';
 import { nacti, uloz } from './ulozeni.js';
 import { radekHtml, strankovaniHtml, RAZENI, RAZENI_HLEDANI } from '../lib/render.js';
-import { escapeHtml, formatCislo, formatCena, polozek, produktUrl, rozbal } from '../lib/format.js';
+import { escapeHtml, formatCislo, formatCena, polozek, produktUrl, rozbal, sklonuj } from '../lib/format.js';
 import { hledej, podobne } from '../lib/hledani.js';
 import { STITKY, VSECHNY_KATEGORIE } from '../lib/config.js';
 
@@ -208,7 +208,7 @@ function vykresliHledani(el, s, k, vysledky) {
     if (vysledky.length) { podobneEl.innerHTML = ''; return; }
     const pod = podobne(k.index, s.q, 8);
     const jinde = s.rozsah !== 'cely-sortiment' ? hledej(k.index, s.q).length : 0;
-    podobneEl.innerHTML = (jinde ? `<p>V celém sortimentu je <a href="?q=${encodeURIComponent(s.q)}">${polozek(jinde)}</a>.</p>` : '')
+    podobneEl.innerHTML = (jinde ? `<p>V celém sortimentu ${sklonuj(jinde, ['je', 'jsou', 'je'])} <a href="?q=${encodeURIComponent(s.q)}">${polozek(jinde)}</a>.</p>` : '')
       + (pod.length ? `<h2 class="h3">Podobné názvy</h2><ul class="podobne">${pod.map((p) => `<li><a href="${produktUrl(p)}">${escapeHtml(p.nazev)}</a> <span class="tlumene">č. ${p.id} · ${formatCena(p.akcni ?? p.cena)}</span></li>`).join('')}</ul>` : '');
   }
 }

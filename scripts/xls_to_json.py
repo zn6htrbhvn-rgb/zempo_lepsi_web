@@ -64,9 +64,19 @@ def zobrazovany_nazev(erp):
     return n[:1].upper() + n[1:] if n else erp.strip()
 
 
+# Měrné jednotky: kódy z ERP na čitelné zkratky. [ODVOZENO z názvů položek, např. „sa“ = sady
+# bitů a dlát, „pa“ = panty a kliky, „ro“ = pytle na roli] „bm“ (běžný metr) je běžná zkratka, zůstává.
+MJ_CITELNE = {"m2": "m²", "sa": "sada", "ba": "bal.", "pa": "pár", "ro": "role", "kr": "krab."}
+# Překlepy v ERP: ostatní varianty stejného zboží mají „ks“ (AJAX 5l červený a Lemon, REAL Green
+# Clean 5kg nádobí a podlahy, LENOR 4l, papírové utěrky MAXI, štětce, závěsy BREF). [ODVOZENO]
+MJ_PREKLEPY = {"\\k": "ks", "çk": "ks", "dk": "ks", "vr": "ks", "s": "ks"}
+# „ck“ (870 položek spojovacího materiálu) zůstává, význam potvrdí firma.
+
+
 def mj(raw):
     m = raw.strip().lower()
-    return {"m2": "m²"}.get(m, m)
+    m = MJ_PREKLEPY.get(m, m)
+    return MJ_CITELNE.get(m, m)
 
 
 def last_modified(soubor):

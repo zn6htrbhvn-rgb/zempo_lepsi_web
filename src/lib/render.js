@@ -14,7 +14,8 @@ export function cenovkaHtml(p, velikost = 's') {
   const akce = p.akcni != null;
   const cena = akce ? p.akcni : p.cena;
   const cls = `cenovka cenovka--${velikost}${akce ? ' cenovka--akce' : ''}`;
-  const pozn = zaJednotku(p.mj) + (akce ? ', akční cena' : '');
+  // pevné mezery: zalomit se smí jen za čárkou („za ks, bez DPH,“ / „akční cena“)
+  const pozn = (zaJednotku(p.mj) + (akce ? ', akční cena' : '')).replace(/(za|bez|akční) /g, '$1\u00a0');
   const bezne = akce ? `<span class="cenovka__bezne">běžně <s>${formatCena(p.cena)}</s></span>` : '';
   return `<span class="${cls}"><span class="cenovka__cena">${formatCena(cena)}</span><span class="cenovka__pozn">${pozn}</span>${bezne}</span>`;
 }
@@ -29,7 +30,7 @@ export function fotoHtml(p, cls, rozmer) {
 export function mnozstviHtml(p, { text = false } = {}) {
   const desetinne = ['kg', 'm', 'bm', 'm²'].includes(p.mj);
   return `<div class="do-kosiku" data-id="${p.id}">
-<div class="mnozstvi"><button type="button" data-krok="-1" aria-label="Ubrat">${ikona('minus')}</button><input type="number" min="${desetinne ? '0.1' : '1'}" step="${desetinne ? 'any' : '1'}" value="1" inputmode="${desetinne ? 'decimal' : 'numeric'}" aria-label="Množství v ${e(p.mj)}: ${e(p.nazev)}"><button type="button" data-krok="1" aria-label="Přidat">${ikona('plus')}</button></div>
+<div class="mnozstvi"><button type="button" data-krok="-1" aria-label="Ubrat">${ikona('minus')}</button><input type="number" min="${desetinne ? '0.1' : '1'}" step="${desetinne ? 'any' : '1'}" value="1" inputmode="${desetinne ? 'decimal' : 'numeric'}" aria-label="Množství (${e(p.mj)}): ${e(p.nazev)}"><button type="button" data-krok="1" aria-label="Přidat">${ikona('plus')}</button></div>
 <span class="mnozstvi__mj">${e(p.mj)}</span>
 <button type="button" class="tlacitko tlacitko-kosik" data-pridat="${p.id}" aria-label="Do košíku: ${e(p.nazev)}">${ikona('shopping-cart')}${text ? '<span aria-hidden="true">Do košíku</span>' : ''}</button>
 </div>`;
@@ -39,7 +40,7 @@ export function radekHtml(p) {
   const url = produktUrl(p);
   return `<tr>
 <td class="sl-foto"><a href="${url}" tabindex="-1" aria-hidden="true">${fotoHtml(p, 'miniatura', 48)}</a></td>
-<td class="sl-nazev"><a class="vypis-nazev" href="${url}">${e(p.nazev)}</a><span class="vypis-erp">${e(p.erp)}</span></td>
+<td class="sl-nazev"><a class="vypis-nazev" href="${url}">${e(p.nazev)}</a></td>
 <td class="sl-cislo">${p.id}</td>
 <td class="sl-stitek">${stitekHtml(p.stitek)}</td>
 <td class="vypis-mobil-meta"><span>č.&nbsp;${p.id}</span>${stitekHtml(p.stitek)}</td>

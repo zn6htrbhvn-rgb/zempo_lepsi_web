@@ -80,12 +80,14 @@ const fotky = ['Nová hala Bečváry', 'Zakladačový sklad', 'Regály se zaklad
       </ul>
       <h3>Kontrola kontrastu všech použitých dvojic</h3>
       <div class="ukazka ukazka--plna">
+        <div class="posun-vodorovne" tabindex="0" role="region" aria-label="Tabulka kontrastů, posouvá se do strany">
         <table class="kontrast" data-kontrast>
           <thead><tr><th>Dvojice</th><th>Ukázka</th><th>Kontrast</th><th>Výsledek</th></tr></thead>
           <tbody>
             {pary.map(([fg, bg, popis]) => <tr data-fg={fg} data-bg={bg}><td>{popis}</td><td><span class="vzor" style={`color:${fg};background:${bg};${bg === '#ffffff' || bg === '#fcfbf6' ? 'box-shadow:inset 0 0 0 1px #d4d3d4' : ''}`}>Aa 1 490,40 Kč</span></td><td class="cisla" data-pomer>…</td><td data-vysledek>…</td></tr>)}
           </tbody>
         </table>
+        </div>
       </div>
     </section>
 
@@ -97,7 +99,7 @@ const fotky = ['Nová hala Bečváry', 'Zakladačový sklad', 'Regály se zaklad
         <p style="font-family:var(--font-head);font-weight:600;font-size:var(--fs-h3);margin-bottom:8px">H3 Hrušovany u Brna</p>
         <p>Text 17 px Barlow: Příliš žluťoučký kůň úpěl ďábelské ódy. „Uvozovky“ a ť, ď, ň, ů.</p>
         <p class="cisla" style="font-size:15px">Tabulkové číslice: 1 490,40 · 10 336,13 · 0,98 · 48 521,00</p>
-        <p class="maly tlumene">Drobný text 14 px, minimum na webu.</p>
+        <p class="maly tlumene">Drobný text 14 px, minimum pro souvislý text. Menší (13 px) jsou jen štítky, popisky fotek a počítadla.</p>
       </div>
     </section>
 

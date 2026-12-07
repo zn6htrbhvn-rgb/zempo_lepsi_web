@@ -1,5 +1,5 @@
 ---
-// O společnosti: úvodník předsedy představenstva beze změny slov, jen v kratších odstavcích; vedle fakta z téhož textu.
+// O společnosti: úvodník předsedy představenstva beze změny obsahu (opravené jazykové chyby), v kratších odstavcích; vedle fakta z téhož textu.
 import Zaklad from '../../layouts/Zaklad.astro';
 import Drobecky from '../../components/Drobecky.astro';
 import KonceptPoznamka from '../../components/KonceptPoznamka.astro';
@@ -18,6 +18,7 @@ import { FIRMA } from '../../data/firma.js';
         {T.odstavce.map((o) => <p>{o}</p>)}
         <p>{T.zaver}</p>
         <p class="podpis">{T.podpis}</p>
+        <KonceptPoznamka>Úvodník je z dnešního webu, opravené jsou jen jazykové chyby (např. „v Bečvárech“, „do tří obchodních středisek“). Úpravu odsouhlasí firma.</KonceptPoznamka>
       </div>
       <aside>
         <figure class="foto-centrala">
@@ -30,7 +31,7 @@ import { FIRMA } from '../../data/firma.js';
             <div><dt>10 000+</dt><dd>položek v nabídce</dd></div>
             <div><dt>5</dt><dd>středisek sortimentu: železářství, hutní materiál, hutní druhovýrobky, elektromateriál, drogerie</dd></div>
             <div><dt>1 + 3</dt><dd>centrála v Bečvárech a regionální střediska ve Velké Bystřici, Hrušovanech u Brna a Holicích</dd></div>
-            <div><dt>Doprava</dt><dd>vlastní kamionová doprava a ubytovací služby</dd></div>
+            <div><dt>Doprava a ubytování</dt><dd>vlastní kamionová doprava a ubytovací služby</dd></div>
             <div><dt>Prodejna</dt><dd>maloobchodní prodejna v obci Bečváry</dd></div>
           </dl>
         </div>

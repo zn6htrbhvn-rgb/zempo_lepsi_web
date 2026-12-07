@@ -8,7 +8,7 @@ import KonceptPoznamka from '../../components/KonceptPoznamka.astro';
 import { FIRMA, tel } from '../../data/firma.js';
 ---
 <Zaklad title="Přihlášení" description="Přihlášení registrovaných zákazníků do velkoobchodního e-shopu ZEMPOMARKET.">
-  <Drobecky polozky={[{ text: 'E-shop', href: '/cs/e-shop' }, { text: 'Přihlášení' }]} />
+  <Drobecky polozky={[{ text: 'Úvod', href: '/' }, { text: 'E-shop', href: '/cs/e-shop' }, { text: 'Přihlášení' }]} />
   <div class="wrap">
     <div class="dvousloupec prihlaseni">
       <div>
@@ -18,7 +18,7 @@ import { FIRMA, tel } from '../../data/firma.js';
         </header>
 
         <form class="formular karta-formular jen-neprihlaseni" data-prihlaseni novalidate>
-          <p style="margin:0">E-shop mohou používat pouze registrovaní zákazníci a po přihlášení nakupovat za velkoobchodní ceny.</p>
+          <p style="margin:0">Nakupovat v e-shopu mohou jen registrovaní zákazníci. Po přihlášení nakupují za velkoobchodní ceny.</p>
           <div class="pole">
             <label for="p-cislo">Zákaznické číslo</label>
             <input id="p-cislo" name="cislo" type="text" inputmode="numeric" autocomplete="username" required aria-describedby="p-cislo-ch" />

@@ -6,7 +6,7 @@
     "data": "python3 -I scripts/xls_to_json.py && node scripts/ikony.mjs",
     "check:data": "node scripts/check-data.mjs",
     "dev": "astro dev",
-    "build": "node scripts/ikony.mjs && astro build",
+    "build": "node scripts/ikony.mjs && astro build && node scripts/vlna.mjs",
     "serve": "node server.mjs",
     "check:pages": "node scripts/check-pages.mjs",
     "screenshots": "node scripts/screenshots.mjs && python3 -I scripts/pred_po.py",

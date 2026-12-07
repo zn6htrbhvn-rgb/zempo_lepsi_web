@@ -32,8 +32,9 @@ export const produktUrl = (p) => `/cs/e-shop/${p.kat}/${p.id}-${slug(p.nazev)}`;
 export const fotoUrl = (id) => `${FOTO_BASE}prod${String(id).padStart(6, '0')}b.jpg`;
 export const zastupnyObrazek = (kat) => `/img/kategorie/${kat}.svg`;
 
-/** "za ks, bez DPH" */
-export const zaJednotku = (mj) => `za ${mj || 'MJ'}, bez DPH`;
+/** "za ks, bez DPH", "za sadu, bez DPH" (jednotky jsou zkratky, jen sada a role se skloňují) */
+const AKUZATIV = { sada: 'sadu', role: 'roli' };
+export const zaJednotku = (mj) => `za ${AKUZATIV[mj] || mj || 'MJ'}, bez DPH`;
 
 export function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

@@ -1,5 +1,5 @@
 ---
-// Ochrana osobních údajů (nová stálá stránka): text zprávy z 24. 5. 2018 beze změny. Aktualizaci dodá firma.
+// Ochrana osobních údajů (nová stálá stránka): text zprávy z 24. 5. 2018, obsah beze změny, opravené překlepy. Aktualizaci dodá firma.
 import Zaklad from '../../layouts/Zaklad.astro';
 import Drobecky from '../../components/Drobecky.astro';
 import KonceptPoznamka from '../../components/KonceptPoznamka.astro';
@@ -13,7 +13,7 @@ import { formatDatum } from '../../lib/format.js';
       <h1>Ochrana osobních údajů</h1>
       <p class="perex">Zveřejněno ve zprávách <time datetime={GDPR_DATUM}>{formatDatum(GDPR_DATUM)}</time>.</p>
     </header>
-    <KonceptPoznamka nadpis="Pro firmu">Text je beze změny ze zprávy z roku 2018. Nový web přidává registrační formulář, poptávku pronájmu a e-mailové kontakty, proto doporučujeme text aktualizovat (např. zmínka o tom, že firma nerozesílá e-mailový newsletter, a leták e-mailem z registrace). Aktualizaci dodá firma.</KonceptPoznamka>
+    <KonceptPoznamka nadpis="Pro firmu">Text je ze zprávy z roku 2018, obsah je beze změny, opravené jsou jen překlepy a interpunkce. Nový web přidává registrační formulář, poptávku pronájmu a e-mailové kontakty, proto doporučujeme text aktualizovat (např. zmínka o tom, že firma nerozesílá e-mailový newsletter, a leták e-mailem z registrace). Aktualizaci dodá firma.</KonceptPoznamka>
     <div class="obsah gdpr" set:html={GDPR_HTML} />
   </div>
 </Zaklad>

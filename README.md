@@ -1,6 +1,6 @@
 # Koncept redesignu zempo.cz
 
-Neveřejná funkční ukázka nového webu ZEMPOMARKET a.s. Bečváry, postavená podle dokumentu
+Pracovní funkční ukázka nového webu ZEMPOMARKET a.s. Bečváry, postavená podle dokumentu
 „Plán redesignu zempo.cz“ (fáze 0 až 5). Slouží jako podklad pro nabídku firmě.
 
 ## Pravidla ukázky (platí vždy)
@@ -9,8 +9,11 @@ Neveřejná funkční ukázka nového webu ZEMPOMARKET a.s. Bečváry, postaven�
    v hlavní šabloně (`src/layouts/Zaklad.astro`) a nejde vypnout.
 2. **`noindex`**: každá stránka má `<meta name="robots" content="noindex, nofollow">`,
    `robots.txt` zakazuje vše a lokální server posílá hlavičku `X-Robots-Tag: noindex, nofollow`.
-3. **Žádné veřejné nasazení.** Ukázku nespouštět na veřejné adrese a nepublikovat jako veřejnou
-   stránku ani artefakt. Firma ji uvidí osobně (notebook) nebo přes neveřejný odkaz po dohodě.
+3. **Adresu nezveřejňovat.** Repozitář je veřejný a větev `main` se nasazuje na GitHub Pages
+   (`.github/workflows/pages.yml`), takže ukázku otevře každý, kdo zná adresu. Adresu nikam
+   nevystavovat a neposílat mimo dohodnuté lidi. Opravdu neveřejná by ukázka byla jen bez Pages
+   (stránky z GitHub Pages jsou veřejné i ze soukromého repozitáře, omezit přístup umí jen
+   GitHub Enterprise Cloud). Firma ji pak uvidí osobně (notebook).
 4. **Nic se neodesílá.** Přihlášení, košík, objednávka, registrace a poptávka pronájmu jsou jen
    obrazovky. Data zůstávají v prohlížeči (localStorage).
 5. **Nic se nevymýšlí.** Texty a údaje jsou z dnešního webu (mapa webu z 27. 11. 2026 a její

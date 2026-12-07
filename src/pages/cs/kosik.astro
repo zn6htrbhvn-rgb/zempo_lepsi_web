@@ -8,7 +8,7 @@ import KonceptPoznamka from '../../components/KonceptPoznamka.astro';
 import { POBOCKY } from '../../data/firma.js';
 ---
 <Zaklad title="Košík" description="Košík velkoobchodního e-shopu ZEMPOMARKET.">
-  <Drobecky polozky={[{ text: 'E-shop', href: '/cs/e-shop' }, { text: 'Košík' }]} />
+  <Drobecky polozky={[{ text: 'Úvod', href: '/' }, { text: 'E-shop', href: '/cs/e-shop' }, { text: 'Košík' }]} />
   <div class="wrap kosik" data-kosik-stranka>
     <header class="stranka-hlavicka" style="padding-top:var(--s4)">
       <h1>Košík</h1>
@@ -108,7 +108,7 @@ import { POBOCKY } from '../../data/firma.js';
       return `<tr data-id="${p.id}">
 <td class="kosik-polozka"><a href="${produktUrl(p)}">${escapeHtml(p.nazev)}</a><span class="kosik-meta">č. ${p.id} ${stitekHtml(p.stitek)}</span></td>
 <td class="cislo" data-label="Cena / MJ">${formatCena(cena(p))}<span class="tlumene"> / ${escapeHtml(p.mj)}</span></td>
-<td data-label="Množství"><div class="do-kosiku" style="justify-content:flex-start"><div class="mnozstvi"><button type="button" data-kosik-krok="-1" aria-label="Ubrat">${ikona('minus')}</button><input type="number" value="${m}" min="0" step="${desetinne ? 'any' : '1'}" inputmode="${desetinne ? 'decimal' : 'numeric'}" aria-label="Množství v ${escapeHtml(p.mj)}: ${escapeHtml(p.nazev)}"><button type="button" data-kosik-krok="1" aria-label="Přidat">${ikona('plus')}</button></div><span class="mnozstvi__mj">${escapeHtml(p.mj)}</span></div></td>
+<td data-label="Množství"><div class="do-kosiku" style="justify-content:flex-start"><div class="mnozstvi"><button type="button" data-kosik-krok="-1" aria-label="Ubrat">${ikona('minus')}</button><input type="number" value="${m}" min="0" step="${desetinne ? 'any' : '1'}" inputmode="${desetinne ? 'decimal' : 'numeric'}" aria-label="Množství (${escapeHtml(p.mj)}): ${escapeHtml(p.nazev)}"><button type="button" data-kosik-krok="1" aria-label="Přidat">${ikona('plus')}</button></div><span class="mnozstvi__mj">${escapeHtml(p.mj)}</span></div></td>
 <td class="cislo kosik-mezisoucet" data-label="Mezisoučet">${formatCena(zaokrouhli(cena(p) * m))}</td>
 <td><button type="button" class="tlacitko-odebrat" data-kosik-odebrat aria-label="Odebrat: ${escapeHtml(p.nazev)}">${ikona('x')}</button></td>
 </tr>`;
