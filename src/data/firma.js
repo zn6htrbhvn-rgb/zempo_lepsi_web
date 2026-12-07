@@ -17,7 +17,7 @@ export const tel = (t) => `tel:${t.replace(/\s/g, '')}`;
 
 export const POBOCKY = [
   {
-    id: 'becvary', nazev: 'Bečváry', typ: 'centrála', adresa: 'Bečváry 51, 281 43 Bečváry',
+    id: 'becvary', nazev: 'Bečváry', typ: 'centrála', adresa: 'Bečváry čp. 51, 281 43 Bečváry',
     telefony: ['+420 321 734 111'], fax: '+420 321 796 201', email: 'dana.benesova@becvary.zempo.cz',
     vedouci: null, sortiment: ['Železářství', 'Hutní materiál', 'Hutní druhovýrobky', 'Elektro', 'Drogerie', 'OOPP'],
     poznamka: 'vše včetně OOPP a drogerie',
@@ -43,7 +43,8 @@ export const POBOCKY = [
   },
 ];
 
-export const mapyUrl = (adresa) => `https://mapy.cz/?q=${encodeURIComponent(adresa)}`;
+// „čp.“ z adresy vynechat, Mapy.cz hledají adresu bez něj.
+export const mapyUrl = (adresa) => `https://mapy.cz/?q=${encodeURIComponent(adresa.replace(/čp\.\s*/g, ''))}`;
 
 // Kontakty po střediscích přesně podle webu. "overit" = e-mail na webu zjevně nesedí (předat firmě, neopravovat odhadem).
 export const KONTAKTY = [

@@ -20,7 +20,7 @@ const vlozit = {
 const zalozky = [{ sort: null, text: 'Vše', n: nabidky.length }, ...PORADI_STITKU.map((s) => ({ sort: s, text: STITKY[s].mnozne, n: nabidky.filter((p) => p.stitek === s).length }))];
 ---
 <Zaklad title="E-shop: výhodné nabídky" description={`Velkoobchodní e-shop ZEMPOMARKET: ${formatCislo(meta.celkem)} položek v 5 kategoriích, výhodné nabídky Super cena a Výprodej. Jen pro podnikatele, ceny bez DPH.`} aktivni="eshop" eshop>
-  <Drobecky polozky={[{ text: 'E-shop' }]} />
+  <Drobecky polozky={[{ text: 'Úvod', href: '/' }, { text: 'E-shop' }]} />
   <div class="wrap">
     <header class="stranka-hlavicka stranka-hlavicka--eshop">
       <h1>E-shop</h1>

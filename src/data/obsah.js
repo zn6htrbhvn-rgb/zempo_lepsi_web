@@ -1,15 +1,16 @@
-// Texty z dnešního webu, přepsané ze screenshotů mapy webu (27. 11. 2026). Beze změny slov.
+// Texty z dnešního webu, přepsané ze screenshotů mapy webu (27. 11. 2026). Beze změny obsahu,
+// opravené jsou jen jazykové chyby a zápis čísel a názvu firmy (kontrola 7. 12. 2026, úpravu odsouhlasí firma).
 // Před ostrým nasazením převzít texty přímo z původního webu (přepis může obsahovat překlep).
 
 export const O_SPOLECNOSTI = {
   osloveni: 'Vážení obchodní přátelé,',
   odstavce: [
-    'Vítejte ve firmě, která zachovala kontinuitu zásobování a služeb odběratelské klientele s šedesátiletou tradicí zásobovacího sortimentu. Jsme obchodní, ryze česká firma, která od roku 1993 působí na obchodním poli, jako jeden z řady největších velkoobchodů ve svém oboru.',
-    'ZEMPOMARKET a. s. Bečváry Vám nabízí široký sortiment zboží, zajímavé ceny i mimořádně zvýhodněné ceny u vybraných výrobků ve firemních akčních letácích.',
-    'Ve své nabídce a zásobovacím programu se jedná o železářský sortiment rozdělený v centrále akciové společnosti Bečvárech do třech obchodních středisek (železářství, hutní materiál, hutní druhovýrobky), dále středisko sortimentu elektromateriálu a v devadesátých letech rozvinuté středisko drogerie do rozsahu sortimentu a objemu dodávek srovnatelných s činností na úseku železářském.',
+    'Vítejte ve firmě, která zachovala kontinuitu zásobování a služeb odběratelské klientele s šedesátiletou tradicí zásobovacího sortimentu. Jsme obchodní, ryze česká firma, která od roku 1993 působí na obchodním poli jako jeden z největších velkoobchodů ve svém oboru.',
+    'ZEMPOMARKET a.s. Bečváry Vám nabízí široký sortiment zboží, zajímavé ceny i mimořádně zvýhodněné ceny u vybraných výrobků ve firemních akčních letácích.',
+    'Ve své nabídce a zásobovacím programu jde o železářský sortiment rozdělený v centrále akciové společnosti v Bečvárech do tří obchodních středisek (železářství, hutní materiál, hutní druhovýrobky), dále středisko sortimentu elektromateriálu a v devadesátých letech rozvinuté středisko drogerie do rozsahu sortimentu a objemu dodávek srovnatelných s činností na úseku železářském.',
     'Celkem u nás máte možnost výběru z 10 000 položek. Tuto širokou nabídku najdete nejen v Bečvárech, kde naše firma sídlí, ale i v regionálních střediscích, která budujeme po České republice tak, abychom byli co nejblíže Vám, našim stálým zákazníkům, ale i Vám, zákazníkům budoucím.',
     'Prodejní regionální střediska jsou ve Velké Bystřici u Olomouce, Hrušovanech u Brna a Holicích v Čechách s kompletním obchodním sortimentem, s výjimkou hutního materiálu, který je zde odbytován pouze v omezeném sortimentu.',
-    'ZEMPOMARKET a. s. se vždy orientovala výhradně na velkoobchodní činnost. Maloobchodní prodejnu má vybudovánu v obci Bečváry mimo areál velkoobchodních skladů a prodejních středisek.',
+    'ZEMPOMARKET a.s. se vždy orientovala výhradně na velkoobchodní činnost. Maloobchodní prodejnu má vybudovánu v obci Bečváry mimo areál velkoobchodních skladů a prodejních středisek.',
     'V současné době se zabývá i kamionovou dopravou a ubytovacími službami. Našimi zákazníky jsou obchodníci, partneři MTZ, partneři v zemědělství. Díky tradici i současnému významnému postavení u většiny výrobců Vám můžeme nabídnout maximálně výhodné ceny.',
   ],
   zaver: 'Mnoho úspěchů ve vzájemné spolupráci, pracovním i osobním životě Vám přeje',
@@ -43,7 +44,7 @@ export const ZPRAVY = [
   {
     slug: 'registracni-formular', datum: '2025-03-23', nadpis: 'Registrační formulář pro zákazníky',
     perex: 'Máte-li zájem o registraci k nákupu za velkoobchodní ceny (pro podnikatelské subjekty), vyplňte, prosím, formulář.',
-    html: '<p>Vážení zákazníci,</p><p>máte-li zájem o registraci k nákupu za velkoobchodní ceny (pro podnikatelské subjekty), vyplňte, prosím, následující formulář.</p><p><a href="/cs/registrace">Registrační formulář</a> Děkujeme. Zempomarket a.s. Bečváry</p>',
+    html: '<p>Vážení zákazníci,</p><p>máte-li zájem o registraci k nákupu za velkoobchodní ceny (pro podnikatelské subjekty), vyplňte, prosím, následující formulář.</p><p><a href="/cs/registrace">Registrační formulář</a> Děkujeme. ZEMPOMARKET a.s. Bečváry</p>',
     poznamka: 'Odkaz dnes vede na Google Form. V konceptu vede na novou stránku Registrace.',
   },
   {
@@ -54,13 +55,13 @@ export const ZPRAVY = [
   {
     slug: 'eet', datum: '2017-03-01', nadpis: 'Oznámení o EET',
     perex: 'Podle zákona o evidenci tržeb je prodávající při platbě v hotovosti povinen vystavit kupujícímu účtenku.',
-    html: '<p><strong>Podle zákona o evidenci tržeb je prodávající při platbě v hotovosti povinen vystavit kupujícímu účtenku.</strong> Zároveň je povinen zaevidovat přijatou tržbu u správce daně online;</p><p>v případě technického výpadku pak nejpozději do 48 hodin.</p>',
+    html: '<p><strong>Podle zákona o evidenci tržeb je prodávající při platbě v hotovosti povinen vystavit kupujícímu účtenku.</strong> Zároveň je povinen zaevidovat přijatou tržbu u správce daně online; v případě technického výpadku pak nejpozději do 48 hodin.</p>',
     poznamka: 'Doporučení pro firmu: zprávu archivovat (EET je od 1. 1. 2023 zrušená). Nic jsme nesmazali.',
   },
   {
     slug: 'ubytovani', datum: '2017-02-28', nadpis: 'Ubytování: rekreační chata Horní Malá Úpa čp. 54',
-    perex: 'Firemní rekreační chata v Krkonoších. Kontakt Sylvie Skývová, 321 734 116.',
-    html: '<p>Rekreační chata Horní Malá Úpa čp. 54. Kontakt: Sylvie Skývová, tel. <a href="tel:+420321734116">321 734 116</a>.</p>',
+    perex: 'Firemní rekreační chata v Krkonoších. Kontakt Sylvie Skývová, +420 321 734 116.',
+    html: '<p>Rekreační chata Horní Malá Úpa čp. 54. Kontakt: Sylvie Skývová, tel. <a href="tel:+420321734116">+420 321 734 116</a>.</p>',
     poznamka: 'Plné znění a 2 fotky převezmeme z původního webu (ve screenshotech mapy webu tato strana zpráv není).',
   },
   {
@@ -100,12 +101,12 @@ export const PRONAJEM = {
         ['3. patro', 'podlahová plocha 2 700 m², plynové vytápění, zatepleno, kanceláře'],
         ['Výtah', 'o nosnosti 2 000 kg'],
         ['Podmínky', 'velmi dobré skladovací podmínky'],
-        ['Umístění', '4 km od sjezdu z dálnice D2, 1 km od sjezdu z dálnice R52'],
+        ['Umístění', '4 km od sjezdu z dálnice D2, 1 km od sjezdu z dálnice D52'],
       ],
       fotky: ['Sklad', 'Kanceláře', 'První patro', 'Druhé patro', 'Třetí patro'],
     },
     {
-      id: 'sulejovice', nazev: 'Sulejovice u Lovosic', typ: 'regionální středisko', klic: 'dvojhala 2 × 900 m², 500 m od D8',
+      id: 'sulejovice', nazev: 'Sulejovice u Lovosic', typ: 'areál k pronájmu', klic: 'dvojhala 2 × 900 m², 500 m od D8',
       adresaMapy: 'Sulejovice',
       popis: 'Komplex skladů včetně technického zázemí',
       parametry: [
@@ -120,9 +121,9 @@ export const PRONAJEM = {
     },
     {
       id: 'becvary', nazev: 'Bečváry, okres Kolín', typ: 'centrála', klic: '6 000 m² celkem, ceny od 13 Kč/m²',
-      adresaMapy: 'Bečváry 51, 281 43 Bečváry',
+      adresaMapy: 'Bečváry čp. 51, 281 43 Bečváry',
       popis: 'Pronájem nově vybudovaného skladu a možných dalších skladových prostor',
-      text: 'Celkově se nabízí 6000 m², přičemž se jedná o 3 různé sklady – od nové haly 800 m² přes 3800 m² skladů splňujících podmínky pro uskladnění potravin až po zakladačový sklad 1400 m² na 3000 ks palet. Samozřejmostí jsou i kanceláře, šatny a sociální zázemí. Celý areál je oplocen, vybaven heliportem, velkou parkovací plochou a hlídán bezpečnostní službou. Nachází se 500 m od silnice č. 2 Praha – Kutná Hora, je tedy dobře přístupný pro kamionovou dopravu, ale je zde i železniční vlečka.',
+      text: 'Celkově se nabízí 6 000 m², přičemž se jedná o 3 různé sklady – od nové haly 800 m² přes 3 800 m² skladů splňujících podmínky pro uskladnění potravin až po zakladačový sklad 1 400 m² na 3 000 ks palet. Samozřejmostí jsou i kanceláře, šatny a sociální zázemí. Celý areál je oplocen, vybaven heliportem, velkou parkovací plochou a hlídán bezpečnostní službou. Nachází se 500 m od silnice č. 2 Praha – Kutná Hora, je tedy dobře přístupný pro kamionovou dopravu, ale je zde i železniční vlečka.',
       parametry: [
         ['Nová hala', 'nově vybudovaný jednopodlažní sklad 800 m², pouze s jedním opěrným sloupem v ploše, výška vrat 3,5 m'],
         ['Zakladačový sklad', 'regály a zakladače Transporta Chrudim, dovolené zatížení jedné buňky 1 000 kg, zakladače v pěti ulicích regálů, čtyři ulice možno převést na automatizovaný provoz zakladačů řízený počítačem, jedna ulice s ruční obsluhou zakladače'],
@@ -143,6 +144,8 @@ export const PRONAJEM = {
 
 // Bezpečnostní listy: 1. strana z 28 (50 z 1 353). Číslo na začátku = číslo položky [ODVOZENO, sedí u ukázek SAVO, JAR expert].
 export const BEZPECNOSTNI_LISTY_CELKEM = 1353;
+// PDF, které na dnešním webu vrací chybu 404 (kontrola 7. 12. 2026). Název je přepsaný ze screenshotu, ověří firma.
+const PDF_NEJDE = new Set(['20262_LAVON_Uni.disperzn_lepidlo']);
 export const BEZPECNOSTNI_LISTY = [
   '2146_KRYSTAL_nadobi_ECO', '2649_KRISTALON_Okras.drev.', '2895_Hnojivo_travnik_podzimni', '3173_LAVON_odmastovac',
   '3206_KRYSTAL_olejovy_osvezovac', '20010_REAL_Green_mydlo', '20013_RIVA_dezinfekcni_gel_ruce', '20013_RIVA_dez_gel',
@@ -157,5 +160,5 @@ export const BEZPECNOSTNI_LISTY = [
   '20462_DIAVA_cervena', '20462_DIAVA_politura', '20464_Toro',
 ].map((soubor) => {
   const [cislo, ...zbytek] = soubor.split('_');
-  return { soubor, cislo: Number(cislo), nazev: zbytek.join(' '), pdf: `/docs/bezplist/${soubor}.pdf` };
+  return { soubor, cislo: Number(cislo), nazev: zbytek.join(' '), pdf: `/docs/bezplist/${soubor}.pdf`, nefunguje: PDF_NEJDE.has(soubor) };
 });

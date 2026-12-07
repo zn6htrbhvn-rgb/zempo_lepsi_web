@@ -1,6 +1,6 @@
 ---
 // Bezpečnostní listy: v ukázce 1. strana (50 z 1 353), čitelné názvy místo názvů souborů, hledání podle názvu i čísla.
-// Odkaz na položku e-shopu jen tam, kde sedí číslo i značka (src/lib/bezplist.js).
+// Odkaz na položku e-shopu jen tam, kde sedí číslo, značka a další slovo názvu (src/lib/bezplist.js).
 import Zaklad from '../../layouts/Zaklad.astro';
 import Drobecky from '../../components/Drobecky.astro';
 import Ikona from '../../components/Ikona.astro';
@@ -34,8 +34,10 @@ const listy = BEZPECNOSTNI_LISTY.map((l) => {
         <li data-hledat={l.hledat}>
           <span class="cislo">{l.cislo}</span>
           <span>
-            <a href={ZEMPO + l.pdf} rel="noopener"><Ikona n="file-text" />{l.nazev}</a>
-            {l.polozka && <><br /><a class="maly" href={produktUrl(l.polozka)}>Položka v e-shopu: {l.polozka.nazev}</a></>}
+            {l.nefunguje
+              ? <span class="bl-nazev"><Ikona n="file-text" />{l.nazev} <span class="tlumene maly">(PDF na dnešním webu nejde otevřít, opraví firma)</span></span>
+              : <a class="bl-nazev" href={ZEMPO + l.pdf} rel="noopener"><Ikona n="file-text" />{l.nazev}</a>}
+            {l.polozka && <a class="bl-polozka maly" href={produktUrl(l.polozka)}>Položka v e-shopu: {l.polozka.nazev}</a>}
           </span>
         </li>
       ))}

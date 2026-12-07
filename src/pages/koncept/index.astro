@@ -11,15 +11,15 @@ const exportCas = new Intl.DateTimeFormat('cs-CZ', { day: 'numeric', month: 'num
   <div class="wrap">
     <header class="stranka-hlavicka">
       <h1>O konceptu</h1>
-      <p class="perex">Neveřejná funkční ukázka nového webu ZEMPOMARKET a.s. Bečváry. Není to oficiální web firmy a nic se z ní neodesílá.</p>
+      <p class="perex">Pracovní funkční ukázka nového webu ZEMPOMARKET a.s. Bečváry. Není to oficiální web firmy a nic se z ní neodesílá.</p>
     </header>
     <div class="obsah">
       <h2>Pravidla ukázky</h2>
       <ul>
         <li>Na každé stránce je pruh „Koncept redesignu, není oficiální web ZEMPOMARKET a.s.“</li>
-        <li>Stránky mají značku <code>noindex</code>, vyhledávače je nemají zobrazovat. Ukázka neběží na veřejné adrese.</li>
+        <li>Stránky mají značku <code>noindex</code>, vyhledávače je nemají zobrazovat. Ukázka běží na službě GitHub Pages. Adresu nikde nezveřejňujeme, ale kdo ji zná, stránky otevře.</li>
         <li>Přihlášení, košík, objednávka, registrace a poptávka pronájmu jsou jen obrazovky. Data zůstávají v tomto prohlížeči.</li>
-        <li>Texty a údaje jsou z dnešního webu a z veřejných ceníků. Co na webu chybí, je označené <em class="doplni-firma">doplní firma</em>.</li>
+        <li>Texty a údaje jsou z dnešního webu a z veřejných ceníků. Co na webu chybí, je označené „<em class="doplni-firma">doplní firma</em>“.</li>
         <li>Vzhled (barvy, písmo, rozměry) je v jednom souboru tokenů a dá se vyměnit, aniž by se měnila data a logika. Všechny prvky jsou na stránce <a href="/koncept/komponenty">Komponenty</a>.</li>
       </ul>
 
@@ -39,8 +39,9 @@ const exportCas = new Intl.DateTimeFormat('cs-CZ', { day: 'numeric', month: 'num
       <ul>
         <li><strong>Cena:</strong> ukázka zobrazuje sloupec OBCH_CENA (bez DPH). Sedí s cenami Super ceny na webu. U Výprodeje web ukazuje PROD_CENA × 1,21 (u 92 z 92 položek), tedy jinou cenu. Která je ta správná veřejná?</li>
         <li><strong>Skryté položky:</strong> e-shop ukazuje v Drogerii 1 578 položek, ceník má 2 457. Rozdíl je přesně 856 názvů začínajících „V-“ a 23 „D-“. Po jejich vynechání sedí všechny počty kategorií i celkových 10 419.</li>
-        <li><strong>Značky v názvech:</strong> „Sl.“, „/“, „*“, „-“, „@“ a „!!!!“ ukázka z názvu vynechává, původní název je vždy vidět. „Sl.“ se kryje se štítkem Výprodej, význam ostatních neznáme.</li>
-        <li><strong>Bezpečnostní listy:</strong> číslo na začátku názvu PDF většinou odpovídá číslu položky, ale ne vždy (2895 a 3206 patří v ceníku jinému zboží). Detail proto ukazuje list jen když sedí i značka.</li>
+        <li><strong>Značky v názvech:</strong> „Sl.“, „/“, „*“, „-“, „@“ a „!!!!“ ukázka z názvu vynechává a zákazník je nevidí. Původní název z ceníku je na detailu položky v poznámce pro firmu. „Sl.“ se kryje se štítkem Výprodej, význam ostatních neznáme.</li>
+        <li><strong>Bezpečnostní listy:</strong> číslo na začátku názvu PDF většinou odpovídá číslu položky, ale ne vždy (2895 a 3206 patří v ceníku jinému zboží). Nestačí ani shoda značky: u 20262 LAVON odmašťovač je list „LAVON disperzní lepidlo“, u 20460 SODA jedlá list „SODA LUXON kalcinovaná“. Detail proto ukazuje list, jen když sedí číslo, značka i další slovo z názvu listu. U ostatních píše, že list doplní firma. PDF 20262 na dnešním webu nejde otevřít (chyba 404).</li>
+        <li><strong>Měrné jednotky:</strong> kódy z ceníku ukázka převádí na čitelné zkratky (sa = sada, ba = bal., pa = pár, ro = role, kr = krab.). Kódy „\k“, „çk“, „dk“, „vr“ a „s“ (7 položek) vypadají jako překlepy, ukázka u nich píše ks jako u ostatních variant stejného zboží. Co znamená „ck“ (870 položek spojovacího materiálu), nevíme.</li>
         <li><strong>Sloupce ceníku</strong> (např. SKLADEM) a <strong>termín nového letáku</strong> („druhý týden v měsíci“) jsou odvozené.</li>
       </ul>
 
@@ -53,6 +54,8 @@ const exportCas = new Intl.DateTimeFormat('cs-CZ', { day: 'numeric', month: 'num
         <li>Co znamenají značky „Sl.“, „@“ a „!!!!“ v názvech zboží a proč e-shop skrývá položky „V-“ a „D-“?</li>
         <li>Má být vidět skladová dostupnost, a pro kterou pobočku?</li>
         <li>Které z přihlašovacích polí (číslo, kód) je tajné?</li>
+        <li>Co znamená měrná jednotka „ck“? A jsou „\k“, „çk“, „dk“, „vr“ a „s“ v ceníku překlepy za „ks“?</li>
+        <li>Mají položky Super ceny 9570, 29746 a 51420 akční cenu? Na webu u nich chybí přeškrtnutá běžná cena, proto mají v ukázce obyčejnou žlutou cenovku.</li>
         <li>Můžeme zveřejnit týdenní rozvozní plán po regionech?</li>
         <li>Dodáte otevírací doby poboček, nové fotky a vektorové logo?</li>
         <li>Opravíte kontakty podle seznamu na stránce <a href="/cs/kontakty">Kontakty</a>?</li>

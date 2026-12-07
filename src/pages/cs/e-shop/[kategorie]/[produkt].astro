@@ -9,11 +9,11 @@ import katalog from '../../../../data/katalog.json';
 import { KATEGORIE, STITKY, ZEMPO } from '../../../../lib/config.js';
 import { cenovkaHtml, fotoHtml, mnozstviHtml, stitekHtml } from '../../../../lib/render.js';
 import { formatCena, normalizuj, produktUrl, zaJednotku } from '../../../../lib/format.js';
-import { listyProPolozku } from '../../../../lib/bezplist.js';
+import { listyProPolozku, listyNeovereno } from '../../../../lib/bezplist.js';
 import { odbytKategorie, tel, FIRMA } from '../../../../data/firma.js';
 
 export function getStaticPaths() {
-  // „Další položky“: stejná kategorie a stejné první slovo názvu (např. všechny „Souprava …“)
+  // „Podobné položky“: stejná kategorie a stejné první slovo názvu (např. všechny „Souprava …“)
   const prvniSlovo = (p) => normalizuj(p.nazev).split(' ')[0];
   const skupiny = new Map();
   for (const p of katalog) {
@@ -37,12 +37,13 @@ export function getStaticPaths() {
 const { p, dalsi, vSkupine, slovo } = Astro.props;
 const kat = KATEGORIE.find((k) => k.slug === p.kat);
 const listy = listyProPolozku(p);
+const listyJine = listyNeovereno(p);
 const odbyt = odbytKategorie(p.kat);
 const cena = p.akcni ?? p.cena;
 const erpJine = p.erp !== p.nazev;
 ---
 <Zaklad title={`${p.nazev}, č. ${p.id}`} description={`${p.nazev} (č. ${p.id}): ${formatCena(cena)} ${zaJednotku(p.mj)}. ${kat.nazev} ve velkoobchodě ZEMPOMARKET a.s. Bečváry.`} aktivni="eshop" eshop>
-  <Drobecky polozky={[{ text: 'E-shop', href: '/cs/e-shop' }, { text: kat.nazev, href: `/cs/e-shop/${kat.slug}` }, { text: p.nazev }]} />
+  <Drobecky polozky={[{ text: 'Úvod', href: '/' }, { text: 'E-shop', href: '/cs/e-shop' }, { text: kat.nazev, href: `/cs/e-shop/${kat.slug}` }, { text: p.nazev }]} />
   <div class="wrap">
     <article class="detail">
       <div class="detail__foto">
@@ -51,7 +52,6 @@ const erpJine = p.erp !== p.nazev;
       </div>
       <div class="detail__info">
         <h1>{p.nazev}</h1>
-        {erpJine && <p class="detail__erp">Název v ceníku: <span class="cisla">{p.erp}</span></p>}
         <div class="detail__cena" set:html={cenovkaHtml(p, 'l')} />
 
         <div class="detail__nakup jen-prihlaseni" set:html={mnozstviHtml(p, { text: true })} />
@@ -67,6 +67,7 @@ const erpJine = p.erp !== p.nazev;
           <dt>Sazba DPH</dt><dd>{p.dph} %</dd>
           {p.stitek && <><dt>Nabídka</dt><dd>{STITKY[p.stitek].nazev}{p.akcni != null && <>, běžná cena {formatCena(p.cena)}</>}</dd></>}
         </dl>
+        {erpJine && <KonceptPoznamka>Název v ceníku: <span class="cisla">{p.erp}</span>. Interní značky z ceníku (např. „Sl.“, „@“, „!!!!“) zákazník neuvidí, jejich význam vysvětlí firma.</KonceptPoznamka>}
 
         {listy.length > 0 && (
           <div class="detail__listy">
@@ -76,7 +77,14 @@ const erpJine = p.erp !== p.nazev;
                 <li><a href={`${ZEMPO}${l.pdf}`} rel="noopener"><Ikona n="file-text" />{l.nazev}</a> <span class="tlumene maly">PDF na dnešním webu, soubor {l.soubor}.pdf</span></li>
               ))}
             </ul>
-            <KonceptPoznamka>List je přiřazený podle čísla na začátku názvu PDF a značky v názvu. Ve vzorku 50 listů to sedí u Drogerie, firma potvrdí, že pravidlo platí.</KonceptPoznamka>
+            <KonceptPoznamka>List je přiřazený podle čísla na začátku názvu PDF, značky a dalšího slova z názvu listu. Přiřazení je odvozené jen z názvů, správnost potvrdí firma.</KonceptPoznamka>
+          </div>
+        )}
+        {listy.length === 0 && listyJine.length > 0 && (
+          <div class="detail__listy">
+            <h2 class="h3">Bezpečnostní list</h2>
+            <p>Bezpečnostní list k této položce doplní firma.</p>
+            <KonceptPoznamka>Na dnešním webu je list se stejným číslem ({listyJine.map((l) => `${l.soubor}.pdf`).join(', ')}), ale jeho název neodpovídá názvu položky. Proto ho tu neukazujeme, firma ověří, který list k položce patří.</KonceptPoznamka>
           </div>
         )}
 
@@ -94,7 +102,7 @@ const erpJine = p.erp !== p.nazev;
 
     {dalsi.length > 0 && (
       <section class="sekce sekce--uzka detail-dalsi" aria-labelledby="dalsi-nadpis">
-        <h2 id="dalsi-nadpis">Další položky „{slovo}“ <span class="tlumene" style="font-weight:400;font-size:0.7em">({vSkupine} v kategorii)</span></h2>
+        <h2 id="dalsi-nadpis">Podobné položky v kategorii {kat.nazev}</h2>
         <ul class="dalsi-polozky">
           {dalsi.map((x) => (
             <li>
@@ -104,7 +112,7 @@ const erpJine = p.erp !== p.nazev;
             </li>
           ))}
         </ul>
-        {vSkupine > 7 && <p><a href={`/cs/e-shop/vysledky-vyhledavani?q=${encodeURIComponent(slovo)}&rozsah=${p.kat}`}>Všechny položky „{slovo}“ v kategorii {kat.nazev}</a></p>}
+        {vSkupine > 7 && <p><a href={`/cs/e-shop/vysledky-vyhledavani?q=${encodeURIComponent(slovo)}&rozsah=${p.kat}`}>Hledat další podobné položky v kategorii {kat.nazev}</a></p>}
       </section>
     )}
   </div>

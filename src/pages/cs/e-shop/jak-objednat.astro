@@ -7,7 +7,7 @@ import { FIRMA, POBOCKY, tel } from '../../../data/firma.js';
 const op = (n) => `/cs/obchodni-podminky#kapitola-${n}`;
 ---
 <Zaklad title="Jak nakoupit" description="Jak nakoupit ve velkoobchodě ZEMPOMARKET: registrace, přihlášení, objednávka, dodání a platba." aktivni="eshop">
-  <Drobecky polozky={[{ text: 'E-shop', href: '/cs/e-shop' }, { text: 'Jak nakoupit' }]} />
+  <Drobecky polozky={[{ text: 'Úvod', href: '/' }, { text: 'E-shop', href: '/cs/e-shop' }, { text: 'Jak nakoupit' }]} />
   <div class="wrap">
     <header class="stranka-hlavicka" style="padding-top:var(--s4)">
       <h1>Jak nakoupit</h1>
@@ -40,7 +40,7 @@ const op = (n) => `/cs/obchodni-podminky#kapitola-${n}`;
           <div>
             <h2 class="h3">Dodání</h2>
             <p>Zboží skladem je na prodejnách do druhého dne po potvrzení objednávky. Na prodejně regionálního střediska si ho ve všední dny můžete vyzvednout ještě týž den.</p>
-            <p>Rozvoz sjednává a hradí prodávající, jezdí ve všední dny podle týdenního rozvozního plánu. Osobní odběr je možný ve skladech {POBOCKY.map((p) => p.nazev).join(', ').replace(/, ([^,]*)$/, ' a $1')}.</p>
+            <p>Rozvoz sjednáváme a hradíme my, jezdí ve všední dny podle týdenního rozvozního plánu. Osobní odběr je možný ve skladech {POBOCKY.map((p) => p.nazev).join(', ').replace(/, ([^,]*)$/, ' a $1')}.</p>
             <p><a href="/cs/pobocky">Pobočky a adresy</a> · <a href={op(5)}>Obchodní podmínky, kap. 5 a 6</a></p>
           </div>
         </li>

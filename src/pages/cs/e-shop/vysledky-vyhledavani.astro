@@ -14,7 +14,7 @@ const odbyty = KATEGORIE.map((k) => ({ k, o: odbytKategorie(k.slug) })).filter((
     <!-- s dotazem v adrese se velké hledací pole schová hned, ne až po načtení skriptu (stránka pak neposkočí) -->
     <script is:inline>try { if ((new URLSearchParams(location.search).get('q') || '').trim()) document.documentElement.setAttribute('data-hledani-q', ''); } catch (e) {}</script>
   </Fragment>
-  <Drobecky polozky={[{ text: 'E-shop', href: '/cs/e-shop' }, { text: 'Výsledky hledání' }]} />
+  <Drobecky polozky={[{ text: 'Úvod', href: '/' }, { text: 'E-shop', href: '/cs/e-shop' }, { text: 'Výsledky hledání' }]} />
   <div class="wrap">
     <header class="stranka-hlavicka stranka-hlavicka--eshop">
       <h1 data-hledani-nadpis aria-live="polite">Hledání v katalogu</h1>

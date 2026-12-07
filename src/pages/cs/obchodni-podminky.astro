@@ -1,5 +1,5 @@
 ---
-// Obchodní podmínky: obsah 17 kapitol s kotvami, čitelná šířka řádku, verze pro tisk. Text beze změny.
+// Obchodní podmínky: obsah 17 kapitol s kotvami, čitelná šířka řádku, verze pro tisk. Obsah beze změny, opravené překlepy.
 import Zaklad from '../../layouts/Zaklad.astro';
 import Drobecky from '../../components/Drobecky.astro';
 import Ikona from '../../components/Ikona.astro';
@@ -32,7 +32,7 @@ const { kapitoly, podpis } = nactiPodminky();
       {podpis.length > 0 && <p class="podpis">{podpis.map((p, i) => <>{i > 0 && <br />}{p}</>)}</p>}
     </div>
     <div class="bez-tisku">
-      <KonceptPoznamka nadpis="Pro firmu">Text je beze změny včetně překlepů. Podmínky odkazují na obchodní zákoník a zákon č. 101/2000 Sb., které už neplatí. Doporučujeme aktualizaci s právníkem; tahle poznámka není právní rada.</KonceptPoznamka>
+      <KonceptPoznamka nadpis="Pro firmu">Obsah je beze změny, opravené jsou jen překlepy, interpunkce a zápis názvu firmy. Jedno místo firma potvrdí: v kapitole o reklamaci byly prohozené role („vyrozumí prodávajícího kupující“), opraveno na „vyrozumí prodávající kupujícího“. Podmínky pro podnikatele navíc místy mluví o „kupujícím spotřebiteli“, odkazují na reklamační řád, který na webu není, a na obchodní zákoník a zákon č. 101/2000 Sb., které už neplatí. Doporučujeme aktualizaci s právníkem; tahle poznámka není právní rada. na obchodní zákoník a zákon č. 101/2000 Sb., které už neplatí. Doporučujeme aktualizaci s právníkem; tahle poznámka není právní rada.</KonceptPoznamka>
     </div>
   </div>
 </Zaklad>
